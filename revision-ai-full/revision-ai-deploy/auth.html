@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revision AI — Log in or Sign up</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFFFFF; --bg-soft:#F6F7FB; --bg-indigo:#F1F2FE;
+  --ink:#15172B; --ink-2:#33374F; --muted:#5C6178; --faint:#8B90A6;
+  --line:#E8EAF2; --line-2:#DDE0EC;
+  --indigo:#4F46E5; --indigo-deep:#3A32B8; --indigo-soft:#ECEEFF;
+  --orange:#FB6514; --orange-deep:#E2540B; --orange-soft:#FFF0E6;
+  --green:#15A24A; --green-soft:#E6F7EC;
+  --red:#E5484D; --red-soft:#FDEDED;
+  --teal:#0EA5A8; --teal-soft:#E3F6F6;
+  --ease:cubic-bezier(.22,.7,.25,1);
+  --sh-sm:0 1px 2px rgba(21,23,43,.05),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh:0 10px 28px -10px rgba(21,23,43,.14),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh-cta:0 10px 22px -8px rgba(251,101,20,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#EEF0F8;color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:15.5px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
+button{font-family:inherit}
+.bg-blob{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.55}
+.bg-blob.b1{width:440px;height:440px;background:rgba(99,91,255,.18);top:-160px;left:-140px}
+.bg-blob.b2{width:400px;height:400px;background:rgba(251,101,20,.12);bottom:-140px;right:-140px}
+
+.frame{position:relative;z-index:1;max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;padding:36px 22px 40px}
+@media (min-width:431px){ body{display:flex;justify-content:center;padding:28px 0} .frame{min-height:860px} }
+
+/* hero */
+.auth-hero{text-align:center;margin-bottom:22px}
+.brand-lockup{display:inline-flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:19px;margin-bottom:18px}
+.brand-lockup .glyph{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--indigo),#7C73FF);position:relative;flex:none;box-shadow:0 6px 16px -4px rgba(79,70,229,.5)}
+.brand-lockup .glyph::after{content:"";position:absolute;left:12px;top:8px;width:5px;height:11px;border:solid #fff;border-width:0 2.6px 2.6px 0;transform:rotate(42deg)}
+.brand-lockup .ai{color:var(--orange)}
+
+.hero-illust{width:140px;height:120px;margin:0 auto 10px;position:relative}
+.hero-illust svg{position:absolute;inset:0}
+.orbit-ring{transform-origin:70px 60px;animation:spin 9s linear infinite}
+.orbit-ring.r2{animation-duration:13s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){ .orbit-ring{animation:none} }
+
+.auth-hero h1{font-size:23px;transition:opacity .25s}
+.auth-hero p{color:var(--muted);font-size:14px;margin-top:7px;max-width:320px;margin-inline:auto;transition:opacity .25s}
+
+/* card */
+.auth-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 22px 26px;box-shadow:var(--sh)}
+
+/* tab switch */
+.tab-switch{position:relative;display:flex;background:var(--bg-soft);border-radius:14px;padding:4px;margin-bottom:22px}
+.tab-btn{flex:1;position:relative;z-index:1;border:none;background:none;padding:11px 0;font-family:'Plus Jakarta Sans';
+  font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;border-radius:11px;transition:color .25s}
+.tab-btn.active{color:var(--indigo-deep)}
+.tab-indicator{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);background:#fff;border-radius:11px;
+  box-shadow:var(--sh-sm);transition:transform .35s var(--ease)}
+.tab-indicator.signup{transform:translateX(100%)}
+
+/* fields */
+.field-group{margin-bottom:14px;overflow:hidden;transition:max-height .35s var(--ease),opacity .3s,margin .35s var(--ease)}
+.field-group.hide{max-height:0!important;opacity:0;margin-bottom:0;pointer-events:none}
+.at-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px;display:block}
+.at-input{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font-family:'Inter';
+  font-weight:500;font-size:14.5px;color:var(--ink);outline:none;transition:.2s;box-sizing:border-box;background:#fff}
+.at-input:focus{border-color:var(--indigo)}
+.at-input.err{border-color:var(--red)}
+.field-group.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.field-error{font-size:11.5px;color:var(--red);font-weight:600;margin-top:6px;min-height:0;opacity:0;transition:opacity .2s}
+.field-error.show{opacity:1}
+.pw-wrap{position:relative}
+.pw-wrap .at-input{padding-right:42px}
+.pw-toggle{position:absolute;right:4px;top:4px;width:36px;height:calc(100% - 8px);border:none;background:none;cursor:pointer;
+  display:grid;place-items:center;color:var(--faint);border-radius:8px}
+.pw-toggle:hover{color:var(--ink-2)}
+
+.row-between{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:13px}
+.remember-check{display:flex;align-items:center;gap:7px;color:var(--ink-2);font-weight:500;cursor:pointer}
+.remember-check input{width:16px;height:16px;accent-color:var(--indigo);cursor:pointer}
+.forgot-link{color:var(--indigo);font-weight:700;text-decoration:none}
+.terms-check{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--ink-2);margin:4px 0 4px;cursor:pointer;line-height:1.5}
+.terms-check input{width:16px;height:16px;accent-color:var(--indigo);cursor:pointer;margin-top:1px;flex:none}
+.terms-check a{color:var(--indigo);font-weight:700;text-decoration:none}
+
+.auth-submit{width:100%;margin-top:8px;border:none;border-radius:13px;padding:14px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:15px;
+  color:#fff;background:linear-gradient(180deg,#FF7A33,#FB6514);box-shadow:var(--sh-cta);cursor:pointer;display:flex;align-items:center;
+  justify-content:center;gap:9px;transition:transform .2s,box-shadow .2s,opacity .2s}
+.auth-submit:hover{transform:translateY(-1px)}
+.auth-submit:disabled{opacity:.75;cursor:default;transform:none}
+.spin{animation:spinIcon 1s linear infinite}
+@keyframes spinIcon{to{transform:rotate(360deg)}}
+
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0 16px;color:var(--faint);font-size:12px;font-weight:600}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.social-row{display:flex;gap:10px}
+.social-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;border:1.5px solid var(--line-2);background:#fff;
+  border-radius:12px;padding:11px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:13.5px;color:var(--ink-2);cursor:pointer;transition:.2s}
+.social-btn:hover{border-color:var(--indigo);background:var(--indigo-soft)}
+
+.switch-line{text-align:center;font-size:13.5px;color:var(--muted);margin-top:20px}
+.switch-line a{color:var(--indigo);font-weight:700;text-decoration:none;cursor:pointer}
+
+.success-overlay{position:fixed;inset:0;background:#fff;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.success-overlay.show{opacity:1;pointer-events:auto}
+.success-ring{width:84px;height:84px;margin-bottom:18px}
+.success-ring .ring{stroke-dasharray:252;stroke-dashoffset:252}
+.success-overlay.show .success-ring .ring{animation:ringdraw .8s var(--ease) forwards .05s}
+.success-overlay.show .success-ring .tick{animation:tickdraw .45s var(--ease) forwards .75s}
+.success-ring .tick{stroke-dasharray:34;stroke-dashoffset:34}
+@keyframes ringdraw{to{stroke-dashoffset:0}}
+@keyframes tickdraw{to{stroke-dashoffset:0}}
+.success-overlay h2{font-size:19px}
+.success-overlay p{color:var(--muted);font-size:13.5px;margin-top:6px}
+
+.toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;font-weight:600;
+  padding:11px 18px;border-radius:100px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);opacity:0;transition:.35s var(--ease);z-index:80;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion:reduce){*{transition-duration:.001s!important;animation-duration:.001s!important}}
+</style>
+</head>
+<body data-page="auth">
+<div class="bg-blob b1"></div><div class="bg-blob b2"></div>
+
+<div class="frame">
+
+  <div class="auth-hero">
+    <div class="brand-lockup"><span class="glyph"></span> Revision<span class="ai">AI</span></div>
+    <div class="hero-illust">
+      <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+        <circle cx="70" cy="60" r="26" fill="var(--indigo-soft)"/>
+        <path d="M70 48l18 8-18 8-18-8 18-8Z" fill="#4F46E5"/>
+        <path d="M58 59v9c0 4 5 7 12 7s12-3 12-7v-9" stroke="#4F46E5" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <g class="orbit-ring r1">
+          <circle cx="70" cy="60" r="46" stroke="#DDE0EC" stroke-width="1.4" fill="none" stroke-dasharray="3 5"/>
+          <circle cx="116" cy="60" r="10" fill="#FFF0E6"/>
+          <path d="M112 56h6M111 60h7.5M112 64h6" stroke="#E2540B" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <g class="orbit-ring r2">
+          <circle cx="70" cy="60" r="38" stroke="#DDE0EC" stroke-width="1.4" fill="none" stroke-dasharray="3 5" transform="rotate(120 70 60)"/>
+          <circle cx="33" cy="34" r="9" fill="#E6F7EC"/>
+          <path d="M33 39c-3-1.5-5-4-5-7a5 5 0 0 1 10 0c0 3-2 5.5-5 7Z" stroke="#0E7A36" stroke-width="1.5" fill="none"/>
+        </g>
+      </svg>
+    </div>
+    <h1 id="authHeadline">Welcome back</h1>
+    <p id="authSub">Log in to continue your preparation, right where you left off.</p>
+  </div>
+
+  <div class="auth-card">
+    <div class="tab-switch">
+      <button class="tab-btn active" data-mode="login" type="button">Log In</button>
+      <button class="tab-btn" data-mode="signup" type="button">Sign Up</button>
+      <span class="tab-indicator" id="tabIndicator"></span>
+    </div>
+
+    <form id="authForm" novalidate>
+      <div class="field-group hide" id="nameField">
+        <label class="at-label">Full name</label>
+        <input class="at-input" id="fName" type="text" placeholder="Your name" autocomplete="name" />
+        <div class="field-error" id="errName"></div>
+      </div>
+
+      <div class="field-group">
+        <label class="at-label">Email</label>
+        <input class="at-input" id="fEmail" type="email" placeholder="you@example.com" autocomplete="email" />
+        <div class="field-error" id="errEmail"></div>
+      </div>
+
+      <div class="field-group">
+        <label class="at-label">Password</label>
+        <div class="pw-wrap">
+          <input class="at-input" id="fPass" type="password" placeholder="••••••••" autocomplete="current-password" />
+          <button type="button" class="pw-toggle" data-target="fPass" aria-label="Show password">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="field-error" id="errPass"></div>
+      </div>
+
+      <div class="field-group hide" id="confirmField">
+        <label class="at-label">Confirm password</label>
+        <div class="pw-wrap">
+          <input class="at-input" id="fConfirm" type="password" placeholder="••••••••" autocomplete="new-password" />
+          <button type="button" class="pw-toggle" data-target="fConfirm" aria-label="Show password">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="field-error" id="errConfirm"></div>
+      </div>
+
+      <div class="row-between" id="loginExtras">
+        <label class="remember-check"><input type="checkbox" id="remember" checked/> <span>Remember me</span></label>
+        <a href="forgot-password.html" class="forgot-link" id="forgotLink">Forgot password?</a>
+      </div>
+
+      <label class="terms-check hide" id="termsField" style="max-height:0;overflow:hidden;transition:max-height .35s var(--ease)">
+        <input type="checkbox" id="terms"/> <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> &amp; <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></span>
+      </label>
+      <div class="field-error" id="errTerms"></div>
+
+      <button type="submit" class="auth-submit" id="authSubmit">Log In</button>
+    </form>
+
+    <div class="divider"><span>or continue with</span></div>
+    <div class="social-row">
+      <!-- Google's own widget renders its button HERE once a client ID is
+           confirmed configured server-side (see script below). The
+           styled fallback button stays hidden unless that check fails,
+           so the page never shows a broken-looking gap. -->
+      <div id="googleBtnContainer" style="flex:1"></div>
+      <button class="social-btn" type="button" id="googleBtnFallback" style="display:none">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.07 5.07 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.99.67-2.26 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A10.99 10.99 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.1A6.6 6.6 0 0 1 5.5 12c0-.73.13-1.44.34-2.1V7.06H2.18A11 11 0 0 0 1 12c0 1.77.43 3.45 1.18 4.94l3.66-2.84Z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52Z"/></svg>
+        Google
+      </button>
+      <button class="social-btn" type="button" id="appleBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16.36 1.43c.1 1.07-.31 2.1-.94 2.86-.66.78-1.78 1.4-2.86 1.32-.13-1.04.36-2.1.97-2.79.68-.78 1.86-1.39 2.83-1.39ZM20.6 17.13c-.5 1.13-.74 1.63-1.39 2.63-.9 1.4-2.17 3.14-3.74 3.16-1.4.02-1.76-.91-3.66-.9-1.9.01-2.3.92-3.7.9-1.57-.02-2.77-1.59-3.67-2.99-2.52-3.9-2.78-8.48-1.23-10.92.99-1.57 2.69-2.66 4.44-2.69 1.78-.03 2.9.97 4.37.97 1.46 0 2.32-.97 4.37-.97 1.49.02 3.06.81 4.05 2.2-3.56 1.95-2.98 7.04.16 8.61Z"/></svg>
+        Apple
+      </button>
+    </div>
+
+    <p class="switch-line">
+      <span id="switchText">New to Revision AI?</span> <a id="switchLink">Sign up</a>
+    </p>
+  </div>
+</div>
+
+<div class="success-overlay" id="successOverlay">
+  <svg class="success-ring" viewBox="0 0 84 84" fill="none">
+    <circle class="ring" cx="42" cy="42" r="40" stroke="#15A24A" stroke-width="4" stroke-linecap="round"/>
+    <path class="tick" d="M26 43l10.5 10.5L58 32" stroke="#15A24A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h2 id="successTitle">Welcome back!</h2>
+  <p id="successSub">Taking you to your dashboard…</p>
+  <button class="auth-submit" id="successContinue" style="max-width:260px;margin-top:22px;opacity:0;transition:opacity .3s">Continue</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="profile-store.js"></script>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mode = 'login';
+
+/* arriving via a referral link — nudge straight to signup with a welcome note */
+(function(){
+  const refCode = new URLSearchParams(window.location.search).get('ref');
+  if(refCode){
+    const banner = document.createElement('div');
+    banner.style.cssText = 'background:var(--green-soft);color:#0E7A36;font-weight:700;font-size:13px;'+
+      'padding:10px 16px;border-radius:100px;text-align:center;margin-bottom:18px;';
+    banner.textContent = "🎉 You've been invited to Revision AI!";
+    document.querySelector('.brand-lockup').insertAdjacentElement('afterend', banner);
+    setTimeout(function(){ if(typeof setMode==='function') setMode('signup'); }, 0);
+  }
+})();
+
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');}, 2200);
+}
+
+/* ---------- mode switching ---------- */
+const nameField = document.getElementById('nameField');
+const confirmField = document.getElementById('confirmField');
+const termsField = document.getElementById('termsField');
+const loginExtras = document.getElementById('loginExtras');
+const tabIndicator = document.getElementById('tabIndicator');
+const submitBtn = document.getElementById('authSubmit');
+const headline = document.getElementById('authHeadline');
+const sub = document.getElementById('authSub');
+const switchText = document.getElementById('switchText');
+const switchLink = document.getElementById('switchLink');
+
+function setMode(next){
+  if(mode === next) return;
+  mode = next;
+  clearAllErrors();
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.mode===mode); });
+  tabIndicator.classList.toggle('signup', mode==='signup');
+
+  const isSignup = mode==='signup';
+  nameField.classList.toggle('hide', !isSignup);
+  confirmField.classList.toggle('hide', !isSignup);
+  loginExtras.style.display = isSignup ? 'none' : 'flex';
+  termsField.style.maxHeight = isSignup ? '60px' : '0px';
+
+  headline.style.opacity = 0;
+  sub.style.opacity = 0;
+  setTimeout(function(){
+    headline.textContent = isSignup ? 'Create your account' : 'Welcome back';
+    sub.textContent = isSignup ? 'Set up Revision AI and never lose track of your preparation again.' : 'Log in to continue your preparation, right where you left off.';
+    headline.style.opacity = 1; sub.style.opacity = 1;
+  }, reduced?0:180);
+
+  submitBtn.textContent = isSignup ? 'Create Account' : 'Log In';
+  switchText.textContent = isSignup ? 'Already have an account?' : 'New to Revision AI?';
+  switchLink.textContent = isSignup ? 'Log in' : 'Sign up';
+}
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){ setMode(btn.dataset.mode); });
+});
+switchLink.addEventListener('click', function(){ setMode(mode==='signup' ? 'login' : 'signup'); });
+
+/* ---------- password visibility ---------- */
+document.querySelectorAll('.pw-toggle').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    const input = document.getElementById(btn.dataset.target);
+    const isPw = input.type === 'password';
+    input.type = isPw ? 'text' : 'password';
+    btn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+    btn.innerHTML = isPw
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a18.6 18.6 0 0 1 4.22-5.06M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 7 11 7a18.6 18.6 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  });
+});
+
+/* ---------- validation ---------- */
+function isValidEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+function clearAllErrors(){
+  document.querySelectorAll('.field-error').forEach(function(e){ e.classList.remove('show'); e.textContent=''; });
+  document.querySelectorAll('.at-input').forEach(function(i){ i.classList.remove('err'); });
+}
+function setError(fieldId, errId, msg){
+  document.getElementById(fieldId).classList.add('err');
+  const e = document.getElementById(errId);
+  e.textContent = msg; e.classList.add('show');
+  const group = document.getElementById(fieldId).closest('.field-group');
+  if(group && !reduced){ group.classList.remove('shake'); requestAnimationFrame(function(){ group.classList.add('shake'); }); }
+}
+
+document.getElementById('authForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  clearAllErrors();
+  let valid = true;
+  const isSignup = mode === 'signup';
+
+  if(isSignup){
+    const name = document.getElementById('fName').value.trim();
+    if(!name){ setError('fName','errName','Enter your name'); valid = false; }
+  }
+  const email = document.getElementById('fEmail').value.trim();
+  if(!email){ setError('fEmail','errEmail','Enter your email'); valid = false; }
+  else if(!isValidEmail(email)){ setError('fEmail','errEmail','That email doesn\'t look right'); valid = false; }
+
+  const pass = document.getElementById('fPass').value;
+  if(!pass){ setError('fPass','errPass','Enter your password'); valid = false; }
+  else if(isSignup && pass.length < 6){ setError('fPass','errPass','Use at least 6 characters'); valid = false; }
+
+  if(isSignup){
+    const confirm = document.getElementById('fConfirm').value;
+    if(!confirm){ setError('fConfirm','errConfirm','Confirm your password'); valid = false; }
+    else if(confirm !== pass){ setError('fConfirm','errConfirm','Passwords don\'t match'); valid = false; }
+
+    if(!document.getElementById('terms').checked){
+      const te = document.getElementById('errTerms');
+      te.textContent = 'Please accept the Terms & Privacy Policy to continue';
+      te.classList.add('show');
+      valid = false;
+    }
+  }
+
+  if(!valid) return;
+
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M21 12a9 9 0 1 1-6.2-8.5" stroke-linecap="round"/></svg> '+(isSignup?'Creating account…':'Logging in…');
+
+  function resetButton(){
+    submitBtn.disabled = false;
+    submitBtn.textContent = isSignup ? 'Create Account' : 'Log In';
+  }
+
+  /* This is the moment identity actually starts existing — for real now.
+     The server hashes the password and signs a token; nothing downstream
+     (Dashboard greeting, Profile name, Plan's exam tag) can be faked by
+     editing localStorage anymore, because get() just reflects what the
+     server last said. */
+  const authCall = isSignup
+    ? PROFILE.signup({ email: email, password: pass, name: document.getElementById('fName').value.trim(),
+        referredByCode: new URLSearchParams(window.location.search).get('ref') || PROFILE.consumePendingReferral() })
+    : PROFILE.login({ email: email, password: pass });
+
+  authCall.then(function(result){
+    if(!result.ok){
+      resetButton();
+      if(result.error === 'EMAIL_TAKEN'){
+        setError('fEmail','errEmail','An account with this email already exists');
+      } else if(result.error === 'INVALID_CREDENTIALS'){
+        setError('fPass','errPass','Incorrect email or password');
+      } else if(result.error === 'WEAK_PASSWORD'){
+        setError('fPass','errPass', result.message || 'Password must be at least 6 characters');
+      } else if(result.error === 'INVALID_EMAIL'){
+        setError('fEmail','errEmail', result.message || 'Enter a valid email');
+      } else {
+        showToast(result.message || 'Something went wrong — try again');
+      }
+      return;
+    }
+
+    const dest = PROFILE.postAuthDestination();
+    const overlay = document.getElementById('successOverlay');
+    const continueBtn = document.getElementById('successContinue');
+    const goingToOnboarding = dest === 'onboarding.html';
+    document.getElementById('successTitle').textContent = isSignup ? "You're all set!" : 'Welcome back!';
+    document.getElementById('successSub').textContent = goingToOnboarding ? 'Let\'s set up your study plan…' : 'Taking you to your dashboard…';
+    overlay.classList.add('show');
+    continueBtn.textContent = 'Continue';
+    continueBtn.onclick = function(){ window.location.href = dest; };
+    /* Auto-advance shortly after the checkmark finishes drawing. The
+       manual button (revealed at the same time) guarantees the student
+       is never stuck here even if auto-navigation is blocked by the
+       browser/environment. */
+    setTimeout(function(){ continueBtn.style.opacity = 1; }, reduced?0:900);
+    setTimeout(function(){ window.location.href = dest; }, reduced?300:1600);
+  }).catch(function(){
+    /* Network failure — most likely the backend isn't running. Fail
+       loudly and specifically rather than silently "succeeding" the way
+       the old fake auth always did. */
+    resetButton();
+    showToast('Can\'t reach the server — is the backend running?');
+  });
+});
+
+/* Apple Sign-In needs a paid Apple Developer account + Services ID setup
+   that can't be done from here — stays an honest "not wired up" rather
+   than pretending. Google is real (see below). */
+document.getElementById('appleBtn').addEventListener('click', function(){ showToast('Apple sign-in isn\'t wired up in this demo'); });
+
+/* Real Google sign-in. Google's widget renders its OWN button once
+   initialized — the styled fallback button only shows if either the
+   widget script failed to load or the backend hasn't configured a
+   GOOGLE_CLIENT_ID yet, so the page never shows a broken-looking gap
+   either way. */
+(function(){
+  function showFallback(){
+    document.getElementById('googleBtnContainer').style.display = 'none';
+    var btn = document.getElementById('googleBtnFallback');
+    btn.style.display = '';
+    btn.addEventListener('click', function(){ showToast('Google sign-in isn\'t configured on this server yet'); });
+  }
+
+  PROFILE.getGoogleClientId().then(function(clientId){
+    if(!clientId || typeof google === 'undefined' || !google.accounts || !google.accounts.id){
+      showFallback();
+      return;
+    }
+    google.accounts.id.initialize({
+      client_id: clientId,
+      callback: handleGoogleCredential
+    });
+    google.accounts.id.renderButton(document.getElementById('googleBtnContainer'), {
+      theme: 'outline', size: 'large', width: 280, text: 'continue_with'
+    });
+  }).catch(showFallback);
+
+  function handleGoogleCredential(response){
+    /* Same referral-code capture as the email/password signup path —
+       carries a ?ref= from the URL (or one stashed earlier) into the new
+       account if this turns out to be a fresh sign-up rather than a login
+       or an account-link. */
+    const referredByCode = new URLSearchParams(window.location.search).get('ref') || PROFILE.consumePendingReferral();
+    PROFILE.loginWithGoogle(response.credential, referredByCode).then(function(result){
+      if(!result.ok){
+        showToast(result.message || 'Google sign-in failed — try again');
+        return;
+      }
+      const dest = PROFILE.postAuthDestination();
+      const overlay = document.getElementById('successOverlay');
+      const continueBtn = document.getElementById('successContinue');
+      document.getElementById('successTitle').textContent = dest === 'onboarding.html' ? "You're all set!" : 'Welcome back!';
+      document.getElementById('successSub').textContent = dest === 'onboarding.html' ? 'Let\'s set up your study plan…' : 'Taking you to your dashboard…';
+      overlay.classList.add('show');
+      continueBtn.textContent = 'Continue';
+      continueBtn.onclick = function(){ window.location.href = dest; };
+      setTimeout(function(){ continueBtn.style.opacity = 1; }, reduced?0:900);
+      setTimeout(function(){ window.location.href = dest; }, reduced?300:1600);
+    }).catch(function(){
+      showToast('Can\'t reach the server — is the backend running?');
+    });
+  }
+})();
+
+document.getElementById('forgotLink').addEventListener('click', function(e){
+  /* Carry the typed email along so the next page doesn't ask twice. */
+  const email = document.getElementById('fEmail').value.trim();
+  if(email){ e.preventDefault(); window.location.href = 'forgot-password.html?email='+encodeURIComponent(email); }
+});
+</script>
+</body>
+</html>

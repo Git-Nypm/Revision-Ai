@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revision AI — Profile</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#4F46E5" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFFFFF; --bg-soft:#F6F7FB; --bg-indigo:#F1F2FE;
+  --ink:#15172B; --ink-2:#33374F; --muted:#5C6178; --faint:#8B90A6;
+  --line:#E8EAF2; --line-2:#DDE0EC;
+  --indigo:#4F46E5; --indigo-deep:#3A32B8; --indigo-soft:#ECEEFF;
+  --orange:#FB6514; --orange-deep:#E2540B; --orange-soft:#FFF0E6;
+  --green:#15A24A; --green-deep:#0E7A36; --green-soft:#E6F7EC;
+  --red:#E5484D; --red-deep:#B02528; --red-soft:#FDEDED;
+  --amber:#F2A60C; --amber-soft:#FEF3DD;
+  --teal:#0EA5A8; --teal-soft:#E3F6F6;
+  --ease:cubic-bezier(.22,.7,.25,1);
+  --sh-sm:0 1px 2px rgba(21,23,43,.05),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh:0 10px 26px -10px rgba(21,23,43,.13),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh-cta:0 8px 18px -6px rgba(251,101,20,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EEF0F8;color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
+button{font-family:inherit}
+.mono{font-family:'JetBrains Mono',monospace}
+.bg-blob{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.5}
+.bg-blob.b1{width:420px;height:420px;background:rgba(99,91,255,.16);top:-140px;left:-120px}
+.bg-blob.b2{width:380px;height:380px;background:rgba(251,101,20,.10);bottom:-120px;right:-120px}
+
+.frame{position:relative;z-index:1;max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg-soft);
+  box-shadow:0 0 0 1px var(--line),0 30px 70px -30px rgba(21,23,43,.35);overflow-x:hidden;padding-bottom:104px}
+@media (min-width:431px){ body{display:flex;justify-content:center;padding:28px 0} .frame{min-height:860px;border-radius:34px} }
+
+.app-header{padding:22px 20px 14px;background:var(--bg)}
+.app-header .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);display:flex;align-items:center;gap:7px}
+.app-header .eyebrow .pp{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.app-header h1{font-size:23px;margin-top:3px}
+
+.content{padding:14px 16px 0;display:flex;flex-direction:column;gap:16px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh-sm)}
+.card-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title h2{font-size:15.5px}
+.card-title .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+
+/* user info */
+.user-card{display:flex;align-items:center;gap:16px}
+.avatar{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),#7C73FF);display:grid;place-items:center;
+  color:#fff;font-family:'Plus Jakarta Sans';font-weight:800;font-size:24px;flex:none;box-shadow:0 8px 18px -6px rgba(79,70,229,.45)}
+.user-meta h3{font-size:18px}
+.user-meta .um-tags{display:flex;gap:7px;margin-top:7px;flex-wrap:wrap}
+.um-tag{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:8px;background:var(--bg-soft);color:var(--ink-2)}
+
+/* subscription */
+.plan-badge{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-radius:14px;background:var(--bg-soft);margin-bottom:14px}
+.plan-badge .pb-lab{font-size:12px;color:var(--muted);font-weight:600}
+.plan-badge .pb-val{font-family:'Plus Jakarta Sans';font-weight:800;font-size:15px;margin-top:2px}
+.plan-badge .pb-chip{font-size:11px;font-weight:800;padding:5px 11px;border-radius:100px;background:#E4E7F1;color:var(--ink-2)}
+.pro-card{border-radius:16px;padding:18px;background:linear-gradient(135deg,var(--indigo-deep),var(--indigo) 70%,#7C73FF);position:relative;overflow:hidden}
+.pro-card::before{content:"";position:absolute;top:-40px;right:-30px;width:140px;height:140px;border-radius:50%;background:rgba(251,101,20,.35);filter:blur(30px)}
+.pro-card .pc-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.pro-card .pc-title{color:#fff;font-family:'Plus Jakarta Sans';font-weight:800;font-size:16px}
+.pro-card .pc-badge{font-size:11px;font-weight:800;color:#3A32B8;background:#fff;padding:4px 10px;border-radius:100px}
+.pro-perks{list-style:none;margin:14px 0 16px;display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.pro-perks li{display:flex;align-items:center;gap:9px;color:#E4E2FF;font-size:13.5px;font-weight:500}
+.pro-perks li svg{flex:none}
+.upgrade-btn{width:100%;border:none;border-radius:12px;padding:13px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:14.5px;
+  color:#fff;background:linear-gradient(180deg,#FF7A33,#FB6514);box-shadow:var(--sh-cta);cursor:pointer;position:relative;z-index:1;
+  transition:transform .2s}
+.upgrade-btn:hover{transform:translateY(-1px)}
+
+/* TIER PICKER — three real paid tiers (was a single hardcoded ₹2,999/yr
+   card with no monthly/quarterly option at all). */
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:4px}
+@media (max-width:480px){ .tier-grid{grid-template-columns:1fr} }
+.tier-card{position:relative;border-radius:14px;padding:14px 12px;background:var(--bg-soft);border:1.5px solid var(--line);cursor:pointer;transition:.2s}
+.tier-card:hover{border-color:var(--indigo-soft)}
+.tier-card.sel{border-color:var(--indigo);background:var(--indigo-soft)}
+.tier-card .tc-best{position:absolute;top:-9px;right:8px;background:var(--green);color:#fff;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;padding:3px 7px;border-radius:100px}
+.tier-card .tc-name{font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.tier-card .tc-price{font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;color:var(--ink)}
+.tier-card .tc-price small{font-size:11px;font-weight:600;color:var(--muted)}
+
+/* settings rows */
+.set-row{display:flex;align-items:center;gap:13px;padding:13px 4px;border-radius:12px;cursor:pointer;transition:background .2s}
+.set-row:hover{background:var(--bg-soft)}
+.set-row + .set-row{border-top:1px solid var(--line)}
+.set-row .sr-ic{width:36px;height:36px;border-radius:10px;background:var(--indigo-soft);display:grid;place-items:center;flex:none}
+.set-row .sr-lab{flex:1;font-size:14px;font-weight:700}
+.set-row .sr-chev{color:var(--faint);flex:none}
+
+/* preparation settings */
+.prep-row{display:flex;align-items:center;justify-content:space-between;padding:12px 4px}
+.prep-row + .prep-row{border-top:1px solid var(--line)}
+.prep-row .pr-lab{font-size:12.5px;color:var(--muted);font-weight:600}
+.prep-row .pr-val{font-family:'Plus Jakarta Sans';font-weight:700;font-size:14.5px;margin-top:2px}
+.edit-link{font-size:12.5px;font-weight:700;color:var(--indigo);background:var(--indigo-soft);padding:6px 12px;border-radius:8px;border:none;cursor:pointer}
+
+/* danger zone */
+.danger-card{border:1.5px solid rgba(229,72,77,.3);background:var(--red-soft)}
+.danger-row{display:flex;align-items:center;gap:13px;cursor:pointer}
+.danger-row .dr-ic{width:40px;height:40px;border-radius:11px;background:var(--red);display:grid;place-items:center;flex:none}
+.danger-row .dr-meta{flex:1}
+.danger-row .dr-title{font-family:'Plus Jakarta Sans';font-weight:800;font-size:14.5px;color:var(--red-deep)}
+.danger-row .dr-sub{font-size:12px;color:var(--ink-2);margin-top:2px}
+.danger-row .dr-chev{color:var(--red);flex:none}
+
+/* modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,12,30,.55);z-index:200;display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease);backdrop-filter:blur(3px)}
+.modal-backdrop.show{opacity:1;pointer-events:auto}
+.modal-card{width:100%;max-width:430px;background:#fff;border-radius:26px 26px 0 0;padding:28px 24px 30px;transform:translateY(100%);
+  transition:transform .4s var(--ease);box-shadow:0 -20px 60px -20px rgba(0,0,0,.3)}
+.modal-backdrop.show .modal-card{transform:translateY(0)}
+@media (min-width:431px){ .modal-backdrop{align-items:center} .modal-card{border-radius:24px;transform:translateY(20px) scale(.97);max-width:380px}
+  .modal-backdrop.show .modal-card{transform:none} }
+.modal-ic{width:56px;height:56px;border-radius:16px;background:var(--red-soft);display:grid;place-items:center;margin:0 auto 16px}
+.modal-card h3{font-size:19px;text-align:center}
+.modal-card .m-sub{text-align:center;color:var(--muted);font-size:13.5px;margin-top:6px}
+.modal-list{margin:18px 0;background:var(--bg-soft);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.modal-list .ml-row{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink-2);font-weight:600}
+.modal-list .ml-row svg{flex:none;color:var(--red)}
+.modal-warn{text-align:center;font-size:13px;font-weight:700;color:var(--red-deep);margin-bottom:18px}
+.modal-actions{display:flex;gap:10px}
+.modal-actions button{flex:1;border:none;border-radius:13px;padding:14px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:14.5px;cursor:pointer;transition:transform .2s,opacity .2s}
+.btn-cancel{background:var(--bg-soft);color:var(--ink-2)}
+.btn-cancel:hover{background:var(--line-2)}
+.btn-destroy{background:var(--red);color:#fff;box-shadow:0 8px 18px -6px rgba(229,72,77,.5);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-destroy:disabled{opacity:.7}
+.btn-destroy .spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn-save{background:linear-gradient(180deg,#5B52F0,var(--indigo));color:#fff;box-shadow:0 8px 18px -6px rgba(79,70,229,.5);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-save:disabled{opacity:.6;cursor:default}
+
+/* exam picker (modal) */
+.exam-pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 4px}
+.exam-pick-card{border:2px solid var(--line);border-radius:16px;padding:18px 12px;text-align:center;cursor:pointer;
+  transition:border-color .2s,background .2s,box-shadow .2s,transform .15s var(--ease);position:relative;background:#fff}
+.exam-pick-card:active{transform:scale(.98)}
+.exam-pick-card.sel{border-color:var(--indigo);background:var(--indigo-soft);box-shadow:0 10px 22px -12px rgba(79,70,229,.35)}
+.exam-pick-card .epc-check{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--indigo);
+  display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.exam-pick-card.sel .epc-check{transform:scale(1)}
+.exam-pick-card .epc-ico{width:46px;height:46px;border-radius:13px;margin:0 auto 10px;display:grid;place-items:center}
+.exam-pick-card h4{font-size:15px}
+.exam-pick-card .epc-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+/* year picker (modal) */
+.year-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 4px}
+.year-chip{padding:15px 0;text-align:center;border-radius:14px;border:2px solid var(--line);font-family:'Plus Jakarta Sans';
+  font-weight:800;font-size:15px;cursor:pointer;transition:.2s var(--ease);color:var(--ink-2);background:#fff}
+.year-chip.sel{border-color:var(--indigo);background:var(--indigo-soft);color:var(--indigo-deep)}
+
+/* hours slider (modal) */
+.hr-display{text-align:center;margin:2px 0 6px}
+.hr-num{font-family:'Plus Jakarta Sans';font-weight:800;font-size:40px;color:var(--ink);line-height:1}
+.hr-num small{font-size:15px;color:var(--faint);font-weight:600}
+.hr-msg{font-size:12.5px;font-weight:700;margin-top:3px;height:16px}
+.hr-bars-wrap{margin:32px auto 4px;max-width:100%;position:relative;padding-top:32px}
+.hr-bars{display:flex;align-items:flex-end;gap:3px;height:104px;cursor:pointer;user-select:none;touch-action:none}
+.hr-bar{flex:1;min-width:5px;border-radius:4px 4px 2px 2px;background:#E4E7F1;transition:background .25s;height:8%}
+.hr-bar.fill{background:linear-gradient(180deg,#7C73FF,var(--indigo))}
+.hr-bar.peak{background:linear-gradient(180deg,#FF935C,var(--orange))}
+.hr-scale{display:flex;justify-content:space-between;margin-top:8px}
+.hr-scale span{font-size:10px;color:var(--faint);font-weight:600}
+.hr-thumb{position:absolute;top:0;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:'Plus Jakarta Sans';
+  font-weight:700;font-size:11.5px;padding:4px 9px;border-radius:8px;white-space:nowrap;transition:left .12s linear;pointer-events:none}
+.hr-preset-row{display:flex;gap:8px;justify-content:center;margin:16px 0 2px;flex-wrap:wrap}
+
+/* checkout */
+.checkout-summary{display:flex;align-items:center;justify-content:space-between;background:var(--bg-soft);border-radius:14px;padding:14px 16px;margin:18px 0}
+.checkout-summary .cs-lab{font-size:12.5px;color:var(--muted);font-weight:600}
+.checkout-summary .cs-val{font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;margin-top:2px}
+.checkout-row{display:flex;gap:10px}
+.checkout-row .at-field{flex:1}
+.card-input-wrap{position:relative}
+.card-input-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.card-input-wrap .at-input{padding-left:38px}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;color:var(--faint);font-weight:600;margin-top:14px}
+.hr-preset{font-size:11.5px;font-weight:700;padding:8px 13px;border-radius:100px;border:1.5px solid var(--line-2);background:#fff;color:var(--ink-2);cursor:pointer;transition:.2s}
+.hr-preset:hover{border-color:var(--indigo);color:var(--indigo)}
+.hr-preset.sel{border-color:var(--indigo);background:var(--indigo-soft);color:var(--indigo-deep)}
+
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center}
+.bn-inner{width:100%;max-width:430px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+  display:flex;padding:9px 6px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px rgba(21,23,43,.25)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border:none;background:none;cursor:pointer;color:var(--faint);
+  position:relative;transition:color .25s;text-decoration:none}
+.nav-btn .nb-ic{width:23px;height:23px;display:grid;place-items:center;transition:transform .25s var(--ease)}
+.nav-btn.active{color:var(--indigo)}
+.nav-btn.active .nb-ic{transform:translateY(-2px)}
+.nav-btn span{font-size:11px;font-weight:700}
+.nav-indicator{position:absolute;top:-9px;left:50%;width:26px;height:3px;border-radius:3px;background:var(--indigo);transform:translateX(-50%) scaleX(0);transition:transform .3s var(--ease)}
+.nav-btn.active .nav-indicator{transform:translateX(-50%) scaleX(1)}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;font-weight:600;
+  padding:11px 18px;border-radius:100px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);opacity:0;transition:.35s var(--ease);z-index:220;white-space:nowrap;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-page="profile">
+<div class="bg-blob b1"></div><div class="bg-blob b2"></div>
+
+<div class="frame">
+  <div class="app-header">
+    <span class="eyebrow"><span class="pp"></span> Profile</span>
+    <h1>Account &amp; settings</h1>
+  </div>
+
+  <div class="content">
+
+    <!-- USER INFO -->
+    <div class="card reveal user-card">
+      <div class="avatar" id="userAvatar">S</div>
+      <div class="user-meta">
+        <h3 id="userName">Student</h3>
+        <div class="um-tags">
+          <span class="um-tag" id="examYearTag">NEET 2027</span>
+          <span class="um-tag" id="boardTag">CBSE</span>
+          <span class="um-tag" id="classTag">Class 12</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBSCRIPTION -->
+    <div class="card reveal" data-d="1">
+      <div class="card-title"><h2>Subscription</h2></div>
+      <div class="plan-badge">
+        <div><div class="pb-lab">Current Plan</div><div class="pb-val" id="currentPlanVal">Free</div></div>
+        <span class="pb-chip" id="currentPlanChip">Active</span>
+      </div>
+      <div id="proCard">
+        <div class="tier-grid" id="tierGrid">
+          <div class="tier-card" data-plan="monthly"><div class="tc-name">Monthly</div><div class="tc-price">₹99<small>/mo</small></div></div>
+          <div class="tier-card" data-plan="quarterly"><div class="tc-name">Quarterly</div><div class="tc-price">₹249<small>/qtr</small></div></div>
+          <div class="tier-card sel" data-plan="yearly"><div class="tc-best">Best value</div><div class="tc-name">Yearly</div><div class="tc-price">₹549<small>/yr</small></div></div>
+        </div>
+        <div class="pro-card" style="margin-top:12px">
+          <div class="pc-top"><span class="pc-title" id="selectedTierTitle">Pro Yearly</span><span class="pc-badge">Save more</span></div>
+          <ul class="pro-perks">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B6FF3A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Unlimited topic recovery</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B6FF3A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Advanced readiness insights</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B6FF3A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Priority doubt support</li>
+          </ul>
+          <button class="upgrade-btn" id="upgradeBtn">Upgrade — ₹549/yr</button>
+        </div>
+      </div>
+      <div class="pro-card" id="proActiveCard" style="display:none">
+        <div class="pc-top"><span class="pc-title">You're on Pro Yearly 🎉</span><span class="pc-badge">Active</span></div>
+        <ul class="pro-perks">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B6FF3A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Unlimited topic recovery</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B6FF3A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Advanced readiness insights</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B6FF3A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Priority doubt support</li>
+        </ul>
+        <button class="upgrade-btn" id="manageBtn" style="background:rgba(255,255,255,.16);box-shadow:none">Manage subscription</button>
+      </div>
+    </div>
+
+    <!-- GROW & SHARE -->
+    <div class="card reveal" data-d="1" style="margin-top:-2px">
+      <div class="card-title"><h2>Grow &amp; Share</h2></div>
+      <div class="set-row" id="rowRefer" data-action="navigate" onclick="window.location.href='refer.html'">
+        <div class="sr-ic" style="background:var(--orange-soft)"><span style="font-size:17px">🎁</span></div>
+        <span class="sr-lab">Refer &amp; Earn — invite friends, get free Pro</span>
+        <span class="sr-chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </div>
+      <div class="set-row" id="rowShareCard" data-action="navigate" onclick="window.location.href='share-card.html'">
+        <div class="sr-ic" style="background:var(--green-soft)"><span style="font-size:17px">🌱</span></div>
+        <span class="sr-lab">Share my tree progress</span>
+        <span class="sr-chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </div>
+    </div>
+
+    <!-- ACCOUNT SETTINGS -->
+    <div class="card reveal" data-d="2">
+      <div class="card-title"><h2>Account Settings</h2></div>
+      <div class="set-row" data-modal="exam" id="rowChangeExam">
+        <div class="sr-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.1"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <span class="sr-lab">Change Exam</span>
+        <span class="sr-chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </div>
+      <div class="set-row" data-modal="year" id="rowChangeYear">
+        <div class="sr-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <span class="sr-lab">Change Target Year</span>
+        <span class="sr-chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </div>
+      <div class="set-row" data-modal="hours" id="rowEditHours">
+        <div class="sr-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <span class="sr-lab">Edit Daily Study Hours</span>
+        <span class="sr-chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </div>
+    </div>
+
+    <!-- PREPARATION SETTINGS -->
+    <div class="card reveal" data-d="3">
+      <div class="card-title"><h2>Preparation Settings</h2></div>
+      <div class="prep-row">
+        <div><div class="pr-lab">Daily Study Time</div><div class="pr-val" id="dailyHoursVal">6 Hours</div></div>
+        <button class="edit-link" data-modal="hours" id="editHoursBtn2">Edit</button>
+      </div>
+      <div class="prep-row">
+        <div><div class="pr-lab">Weekly Off Day</div><div class="pr-val">Sunday</div></div>
+        <button class="edit-link" data-setting="Weekly Off Day">Edit</button>
+      </div>
+    </div>
+
+    <!-- LOG OUT -->
+    <div class="card reveal" data-d="4">
+      <div class="set-row" id="logoutRow" data-action="logout" style="cursor:pointer">
+        <div class="sr-ic" style="background:var(--bg-soft)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#33374F" stroke-width="2.1"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+        <span class="sr-lab">Log Out</span>
+        <span class="sr-chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </div>
+    </div>
+
+    <!-- DANGER ZONE -->
+    <div class="card danger-card reveal" data-d="4" id="dangerCard">
+      <div class="danger-row" id="resetTrigger">
+        <div class="dr-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg></div>
+        <div class="dr-meta"><div class="dr-title">⚠ Reset Preparation</div><div class="dr-sub">Wipe all data and start completely fresh</div></div>
+        <span class="dr-chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 6 15 12 9 18"/></svg></span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- RESET MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-card">
+    <div class="modal-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2.2"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg></div>
+    <h3>Reset everything?</h3>
+    <p class="m-sub">This will permanently delete:</p>
+    <div class="modal-list">
+      <div class="ml-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Study Plan</div>
+      <div class="ml-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Progress</div>
+      <div class="ml-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Revision Data</div>
+      <div class="ml-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Readiness Score</div>
+    </div>
+    <div class="modal-warn">This action cannot be undone.</div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="cancelReset">Cancel</button>
+      <button class="btn-destroy" id="confirmReset">Reset Everything</button>
+    </div>
+</div>
+</div>
+
+<!-- CHANGE EXAM MODAL -->
+<div class="modal-backdrop" id="examModalBackdrop">
+  <div class="modal-card">
+    <div class="modal-ic" style="background:var(--indigo-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.1"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+    <h3>Change your exam</h3>
+    <p class="m-sub">This updates your subjects and revision cycle</p>
+    <div class="exam-pick-grid" id="examPickGrid">
+      <div class="exam-pick-card" data-exam="JEE">
+        <span class="epc-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <div class="epc-ico" style="background:var(--indigo-soft)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+        <h4>JEE</h4>
+        <div class="epc-sub">Engineering · PCM</div>
+      </div>
+      <div class="exam-pick-card" data-exam="NEET">
+        <span class="epc-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <div class="epc-ico" style="background:var(--teal-soft)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0EA5A8" stroke-width="2"><path d="M12 21c-4-2-8-6-8-11a8 8 0 0 1 16 0c0 5-4 9-8 11Z"/><path d="M12 21V9"/></svg></div>
+        <h4>NEET</h4>
+        <div class="epc-sub">Medical · PCB</div>
+      </div>
+    </div>
+    <div class="modal-actions" style="margin-top:18px">
+      <button class="btn-cancel" data-close="exam">Cancel</button>
+      <button class="btn-save" id="saveExamBtn">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHANGE TARGET YEAR MODAL -->
+<div class="modal-backdrop" id="yearModalBackdrop">
+  <div class="modal-card">
+    <div class="modal-ic" style="background:var(--indigo-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+    <h3>Change target year</h3>
+    <p class="m-sub">Pick the year you're appearing for the exam</p>
+    <div class="year-grid" id="yearGrid">
+      <div class="year-chip" data-year="2026">2026</div>
+      <div class="year-chip" data-year="2027">2027</div>
+      <div class="year-chip" data-year="2028">2028</div>
+      <div class="year-chip" data-year="2029">2029</div>
+    </div>
+    <div class="modal-actions" style="margin-top:18px">
+      <button class="btn-cancel" data-close="year">Cancel</button>
+      <button class="btn-save" id="saveYearBtn">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT DAILY STUDY HOURS MODAL -->
+<div class="modal-backdrop" id="hoursModalBackdrop">
+  <div class="modal-card">
+    <div class="modal-ic" style="background:var(--orange-soft)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E2540B" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+    <h3>Edit daily study hours</h3>
+    <p class="m-sub">Be realistic — your plan adapts to this</p>
+    <div class="hr-display">
+      <div class="hr-num"><span id="hrNum">6.0</span><small> hrs / day</small></div>
+      <div class="hr-msg" id="hrMsg">A solid, sustainable pace</div>
+    </div>
+    <div class="hr-bars-wrap">
+      <div class="hr-thumb" id="hrThumb" style="left:50%">6h 0m</div>
+      <div class="hr-bars" id="hrBars"></div>
+      <div class="hr-scale"><span>0h</span><span>2h</span><span>4h</span><span>6h</span><span>8h</span><span>10h</span><span>12h</span></div>
+    </div>
+    <div class="hr-preset-row">
+      <span class="hr-preset" data-h="3">Light · 3h</span>
+      <span class="hr-preset" data-h="6">Balanced · 6h</span>
+      <span class="hr-preset" data-h="9">Intensive · 9h</span>
+      <span class="hr-preset" data-h="12">Max · 12h</span>
+    </div>
+    <div class="modal-actions" style="margin-top:14px">
+      <button class="btn-cancel" data-close="hours">Cancel</button>
+      <button class="btn-save" id="saveHoursBtn">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL — real Razorpay Checkout widget opens on top of this;
+     card details are NEVER entered on this page (Razorpay's widget collects
+     them in its own secured iframe) — this modal just confirms the tier. -->
+<div class="modal-backdrop" id="checkoutModalBackdrop">
+  <div class="modal-card">
+    <div class="modal-ic" style="background:var(--orange-soft)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E2540B" stroke-width="2.1"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+    <h3 id="checkoutTitle">Upgrade to Pro Yearly</h3>
+    <p class="m-sub">Unlimited recovery, advanced insights, priority support</p>
+    <div class="checkout-summary">
+      <div><div class="cs-lab" id="checkoutPlanLab">Pro Yearly</div><div class="cs-val" id="checkoutPlanVal">₹549<span style="font-size:12px;color:var(--faint);font-weight:600">/year</span></div></div>
+      <span class="pb-chip" style="background:var(--green-soft);color:var(--green-deep)" id="checkoutBadge">Best value</span>
+    </div>
+    <div id="checkoutNotice" style="display:none;font-size:12.5px;color:var(--muted);background:var(--bg-soft);border-radius:10px;padding:10px 12px;margin-bottom:4px"></div>
+    <div class="modal-actions" style="margin-top:18px">
+      <button class="btn-cancel" id="cancelCheckout">Cancel</button>
+      <button class="btn-save" id="payBtn">Continue to pay ₹549</button>
+    </div>
+    <div class="secure-note">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Simulated checkout — no real payment is processed in this demo
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <div class="bn-inner">
+    <a class="nav-btn" data-nav="dashboard" href="dashboard.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
+      <span>Dashboard</span></a>
+    <a class="nav-btn" data-nav="plan" href="plan.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <span>Plan</span></a>
+    <a class="nav-btn" data-nav="revision" href="revision.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.5 15"/></svg></span>
+      <span>Revision</span></a>
+    <a class="nav-btn" data-nav="profile" href="profile.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>
+      <span>Profile</span></a>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="profile-store.js"></script>
+<script>
+if(window.PROFILE) PROFILE.requireAuth();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.querySelectorAll('.nav-btn').forEach(function(btn){
+  if(btn.dataset.nav === document.body.dataset.page) btn.classList.add('active');
+});
+
+const revs=[...document.querySelectorAll('.reveal')];
+revs.forEach(function(r,i){ if(reduced){ r.classList.add('in'); } else { setTimeout(function(){r.classList.add('in');}, 80+i*90); } });
+
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');}, 2200);
+}
+
+/* ---------- real identity (was hardcoded "Sameer" / "NEET 2027") ---------- */
+(function(){
+  const p = PROFILE.get();
+  const name = p.name || 'Student';
+  document.getElementById('userName').textContent = name;
+  document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+  document.getElementById('examYearTag').textContent = p.exam+' '+p.examYear;
+  document.getElementById('boardTag').textContent = p.board;
+  document.getElementById('classTag').textContent = 'Class '+p.klass;
+})();
+
+/* ---------- log out ---------- */
+document.getElementById('logoutRow').addEventListener('click', function(){
+  PROFILE.logout();
+  window.location.href = 'auth.html';
+});
+
+/* settings rows -> toast (demo), excluding ones with their own modal or action */
+document.querySelectorAll('.set-row:not([data-modal]):not([data-action]), .edit-link:not([data-modal])').forEach(function(el){
+  el.addEventListener('click', function(){ showToast((el.dataset.setting||'Setting')+' — coming soon'); });
+});
+/* ---------- subscription state + checkout (simulated) ---------- */
+(function(){
+  refreshPlanUI();
+})();
+function refreshPlanUI(){
+  const pro = PROFILE.isPro();
+  document.getElementById('currentPlanVal').textContent = PROFILE.planLabel();
+  document.getElementById('currentPlanChip').textContent = pro ? 'Active' : 'Free plan';
+  document.getElementById('proCard').style.display = pro ? 'none' : '';
+  document.getElementById('proActiveCard').style.display = pro ? '' : 'none';
+}
+
+/* Three real tiers — was a single hardcoded ₹2,999/yr card. Kept in sync
+   with the backend's PRICING table in payment.routes.js by convention;
+   if you change one, change the other (a /api/payment/pricing endpoint
+   exists server-side if you'd rather fetch this instead of duplicating
+   it — left as plain data here to avoid an extra network round-trip on
+   page load for three numbers that rarely change). */
+const TIERS = {
+  monthly:   { label: 'Pro Monthly',   price: '₹99',  per: '/month', badge: 'Flexible' },
+  quarterly: { label: 'Pro Quarterly', price: '₹249', per: '/quarter', badge: 'Save vs monthly' },
+  yearly:    { label: 'Pro Yearly',    price: '₹549', per: '/year',  badge: 'Best value' }
+};
+let selectedTier = 'yearly';
+
+function selectTier(plan){
+  selectedTier = plan;
+  document.querySelectorAll('.tier-card').forEach(function(c){ c.classList.toggle('sel', c.dataset.plan === plan); });
+  const t = TIERS[plan];
+  document.getElementById('selectedTierTitle').textContent = t.label;
+  document.getElementById('upgradeBtn').textContent = 'Upgrade — '+t.price+t.per.replace('/month','/mo').replace('/quarter','/qtr').replace('/year','/yr');
+}
+document.querySelectorAll('.tier-card').forEach(function(card){
+  card.addEventListener('click', function(){ selectTier(card.dataset.plan); });
+});
+selectTier('yearly');
+
+const checkoutModal = document.getElementById('checkoutModalBackdrop');
+document.getElementById('upgradeBtn').addEventListener('click', function(){
+  const t = TIERS[selectedTier];
+  document.getElementById('checkoutTitle').textContent = 'Upgrade to '+t.label;
+  document.getElementById('checkoutPlanLab').textContent = t.label;
+  document.getElementById('checkoutPlanVal').innerHTML = t.price+'<span style="font-size:12px;color:var(--faint);font-weight:600">'+t.per+'</span>';
+  document.getElementById('checkoutBadge').textContent = t.badge;
+  document.getElementById('checkoutNotice').style.display = 'none';
+  document.getElementById('payBtn').textContent = 'Continue to pay '+t.price;
+  checkoutModal.classList.add('show');
+});
+document.getElementById('cancelCheckout').addEventListener('click', function(){ checkoutModal.classList.remove('show'); });
+checkoutModal.addEventListener('click', function(e){ if(e.target===checkoutModal) checkoutModal.classList.remove('show'); });
+document.getElementById('manageBtn').addEventListener('click', function(){ showToast('Subscription management isn\'t wired up in this demo'); });
+
+document.getElementById('payBtn').addEventListener('click', function(){
+  const btn = this;
+  const t = TIERS[selectedTier];
+  const notice = document.getElementById('checkoutNotice');
+  notice.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'Preparing payment…';
+
+  /* Step 1: ask the server to create a Razorpay order for the EXACT price
+     of this tier — the server decides the amount (PRICING table in
+     payment.routes.js), this call only says which tier was picked. */
+  PROFILE.createPaymentOrder(selectedTier).then(function(orderResult){
+    if(!orderResult.ok){
+      btn.disabled = false; btn.textContent = 'Continue to pay '+t.price;
+      if(orderResult.error === 'PAYMENTS_NOT_CONFIGURED'){
+        notice.textContent = 'Payments aren\'t set up on this server yet — Razorpay keys haven\'t been added. (Live keys are still pending; test keys go in the backend\'s .env file.)';
+        notice.style.display = '';
+      } else {
+        showToast(orderResult.message || 'Could not start payment — try again');
+      }
+      return;
+    }
+
+    if(typeof Razorpay === 'undefined'){
+      btn.disabled = false; btn.textContent = 'Continue to pay '+t.price;
+      showToast('Payment widget failed to load — check your connection and try again');
+      return;
+    }
+
+    const order = orderResult.order;
+    /* Step 2: Razorpay's own widget collects card/UPI/etc. details in its
+       own secured popup — this page never touches a card number, which is
+       both safer and the whole reason hosted checkout exists. */
+    const rzp = new Razorpay({
+      key: order.keyId,
+      amount: order.amountPaise,
+      currency: 'INR',
+      name: 'Revision AI',
+      description: t.label + ' subscription',
+      order_id: order.orderId,
+      prefill: { name: PROFILE.get().name || '', email: PROFILE.get().email || '' },
+      theme: { color: '#4F46E5' },
+      handler: function(response){
+        /* Step 3: hand the order/payment/signature trio to the server.
+           The server recomputes the signature itself and only grants Pro
+           if it matches — this is the real trust boundary, replacing the
+           old PROFILE.set({plan:'Pro Yearly'}) self-grant entirely. */
+        btn.textContent = 'Verifying payment…';
+        PROFILE.verifyPayment({
+          razorpay_order_id: response.razorpay_order_id,
+          razorpay_payment_id: response.razorpay_payment_id,
+          razorpay_signature: response.razorpay_signature,
+          planType: selectedTier
+        }).then(function(result){
+          btn.disabled = false; btn.textContent = 'Continue to pay '+t.price;
+          if(!result.ok){
+            showToast(result.message || 'Payment could not be verified — contact support with your payment ID');
+            return;
+          }
+          refreshPlanUI();
+          checkoutModal.classList.remove('show');
+          showToast('Welcome to '+t.label+' 🎉');
+        }).catch(function(){
+          btn.disabled = false; btn.textContent = 'Continue to pay '+t.price;
+          showToast('Paid, but couldn\'t reach the server to confirm — contact support with your payment ID');
+        });
+      },
+      modal: {
+        ondismiss: function(){
+          btn.disabled = false; btn.textContent = 'Continue to pay '+t.price;
+        }
+      }
+    });
+    rzp.open();
+  }).catch(function(){
+    btn.disabled = false; btn.textContent = 'Continue to pay '+t.price;
+    showToast('Can\'t reach the server — is the backend running?');
+  });
+});
+
+/* ---------- profile state ---------- */
+const profile = { exam:PROFILE.get().exam, year:PROFILE.get().examYear, hours:PROFILE.get().dailyHours };
+function updateExamYearTag(){
+  document.getElementById('examYearTag').textContent = profile.exam+' '+profile.year;
+}
+
+/* generic modal open/close helpers, keyed by name */
+const modals = {
+  exam: document.getElementById('examModalBackdrop'),
+  year: document.getElementById('yearModalBackdrop'),
+  hours: document.getElementById('hoursModalBackdrop')
+};
+function openNamedModal(name){ modals[name].classList.add('show'); }
+function closeNamedModal(name){ modals[name].classList.remove('show'); }
+
+document.querySelectorAll('[data-modal]').forEach(function(trigger){
+  trigger.addEventListener('click', function(){ openNamedModal(trigger.dataset.modal); });
+});
+document.querySelectorAll('[data-close]').forEach(function(btn){
+  btn.addEventListener('click', function(){ closeNamedModal(btn.dataset.close); });
+});
+Object.keys(modals).forEach(function(name){
+  modals[name].addEventListener('click', function(e){ if(e.target===modals[name]) closeNamedModal(name); });
+});
+
+/* ---------- CHANGE EXAM modal ---------- */
+function refreshExamCards(){
+  document.querySelectorAll('#examPickGrid .exam-pick-card').forEach(function(card){
+    card.classList.toggle('sel', card.dataset.exam === profile.exam);
+  });
+}
+refreshExamCards();
+document.querySelectorAll('#examPickGrid .exam-pick-card').forEach(function(card){
+  card.addEventListener('click', function(){
+    document.querySelectorAll('#examPickGrid .exam-pick-card').forEach(function(c){c.classList.remove('sel');});
+    card.classList.add('sel');
+  });
+});
+document.getElementById('saveExamBtn').addEventListener('click', function(){
+  const sel = document.querySelector('#examPickGrid .exam-pick-card.sel');
+  if(sel){ profile.exam = sel.dataset.exam; updateExamYearTag(); PROFILE.set({exam: profile.exam}); }
+  closeNamedModal('exam');
+  showToast('Exam updated to '+profile.exam+' — your plan will adjust automatically');
+});
+
+/* ---------- CHANGE TARGET YEAR modal ---------- */
+function refreshYearChips(){
+  document.querySelectorAll('#yearGrid .year-chip').forEach(function(chip){
+    chip.classList.toggle('sel', +chip.dataset.year === profile.year);
+  });
+}
+refreshYearChips();
+document.querySelectorAll('#yearGrid .year-chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    document.querySelectorAll('#yearGrid .year-chip').forEach(function(c){c.classList.remove('sel');});
+    chip.classList.add('sel');
+  });
+});
+document.getElementById('saveYearBtn').addEventListener('click', function(){
+  const sel = document.querySelector('#yearGrid .year-chip.sel');
+  if(sel){ profile.year = +sel.dataset.year; updateExamYearTag(); PROFILE.set({examYear: profile.year}); }
+  closeNamedModal('year');
+  showToast('Target year updated to '+profile.year);
+});
+
+/* ---------- EDIT DAILY STUDY HOURS modal ---------- */
+const hrBarsWrap = document.getElementById('hrBars');
+const HR_TOTAL = 25; // 0 to 12 in 0.5 steps
+let hrBarsEls = [];
+for(let i=0;i<HR_TOTAL;i++){
+  const b=document.createElement('div'); b.className='hr-bar'; hrBarsWrap.appendChild(b); hrBarsEls.push(b);
+}
+function hrMsgFor(h){
+  if(h<=1.5) return ['Just getting started','var(--faint)'];
+  if(h<=4) return ['A gentle, steady pace','var(--teal)'];
+  if(h<=7) return ['A solid, sustainable pace','var(--indigo)'];
+  if(h<=10) return ['An intensive, focused pace','var(--orange)'];
+  return ['Maximum effort — protect your sleep','var(--red)'];
+}
+let pendingHours = profile.hours;
+function renderHrBars(h){
+  const idx = Math.round(h/0.5);
+  hrBarsEls.forEach(function(b,i){
+    const filled = i<=idx;
+    b.classList.toggle('fill', filled && h<10);
+    b.classList.toggle('peak', filled && h>=10);
+    const minH=8, maxH=100, pct = minH + (maxH-minH) * (i/(HR_TOTAL-1));
+    b.style.height = (filled? pct : Math.max(8,pct*0.35))+'%';
+  });
+  const hh=Math.floor(h), mm=Math.round((h-hh)*60);
+  document.getElementById('hrNum').textContent = h.toFixed(1);
+  document.getElementById('hrThumb').textContent = hh+'h '+mm+'m';
+  document.getElementById('hrThumb').style.left = (idx/(HR_TOTAL-1)*100)+'%';
+  const [msg,color] = hrMsgFor(h);
+  const msgEl = document.getElementById('hrMsg');
+  msgEl.textContent = msg; msgEl.style.color = color;
+  document.querySelectorAll('.hr-preset').forEach(function(p){ p.classList.toggle('sel', +p.dataset.h===h); });
+  pendingHours = h;
+}
+function hrHoursFromX(clientX){
+  const r = hrBarsWrap.getBoundingClientRect();
+  let p = (clientX - r.left)/r.width; p = Math.max(0,Math.min(1,p));
+  return Math.round(p*(HR_TOTAL-1))*0.5;
+}
+let hrDragging=false;
+hrBarsWrap.addEventListener('pointerdown', function(e){ hrDragging=true; renderHrBars(hrHoursFromX(e.clientX)); hrBarsWrap.setPointerCapture(e.pointerId); });
+hrBarsWrap.addEventListener('pointermove', function(e){ if(hrDragging) renderHrBars(hrHoursFromX(e.clientX)); });
+hrBarsWrap.addEventListener('pointerup', function(){ hrDragging=false; });
+document.querySelectorAll('.hr-preset').forEach(function(p){
+  p.addEventListener('click', function(){ renderHrBars(+p.dataset.h); });
+});
+/* re-render to current saved value each time the modal opens */
+document.getElementById('rowEditHours').addEventListener('click', function(){ renderHrBars(profile.hours); });
+document.getElementById('editHoursBtn2').addEventListener('click', function(){ renderHrBars(profile.hours); });
+
+document.getElementById('saveHoursBtn').addEventListener('click', function(){
+  profile.hours = pendingHours;
+  const hh=Math.floor(profile.hours), mm=Math.round((profile.hours-hh)*60);
+  document.getElementById('dailyHoursVal').textContent = hh+(mm>0? ('h '+mm+'m') : ' Hours');
+  PROFILE.set({dailyHours: profile.hours});
+  closeNamedModal('hours');
+  showToast('Daily study time updated to '+profile.hours.toFixed(1)+' hrs/day');
+});
+renderHrBars(profile.hours);
+
+/* reset modal */
+const backdrop = document.getElementById('modalBackdrop');
+function openModal(){ backdrop.classList.add('show'); }
+function closeModal(){ backdrop.classList.remove('show'); }
+document.getElementById('resetTrigger').addEventListener('click', openModal);
+document.getElementById('cancelReset').addEventListener('click', closeModal);
+backdrop.addEventListener('click', function(e){ if(e.target===backdrop) closeModal(); });
+
+document.getElementById('confirmReset').addEventListener('click', function(){
+  const btn = this;
+  btn.disabled = true;
+  btn.innerHTML = '<svg class="spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8"><path d="M21 12a9 9 0 1 1-6.2-8.5" stroke-linecap="round"/></svg> Resetting…';
+  setTimeout(function(){
+    PROFILE.resetAll();
+    /* Guaranteed path back to auth, even if the delayed auto-redirect
+       below is blocked by the browser/environment. */
+    btn.disabled = false;
+    btn.textContent = 'Continue to sign in';
+    btn.onclick = function(){ window.location.href = 'auth.html'; };
+    showToast('Everything reset — starting fresh ✅');
+    setTimeout(function(){ window.location.href = 'auth.html'; }, 400);
+  }, 1400);
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    document.querySelectorAll('.modal-backdrop.show').forEach(function(m){ m.classList.remove('show'); });
+  }
+});
+</script>
+</body>
+</html>

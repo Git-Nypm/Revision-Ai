@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revision AI — Refer & Earn</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#4F46E5" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFFFFF; --bg-soft:#F6F7FB; --bg-indigo:#F1F2FE;
+  --ink:#15172B; --ink-2:#33374F; --muted:#5C6178; --faint:#8B90A6;
+  --line:#E8EAF2; --line-2:#DDE0EC;
+  --indigo:#4F46E5; --indigo-deep:#3A32B8; --indigo-soft:#ECEEFF;
+  --orange:#FB6514; --orange-deep:#E2540B; --orange-soft:#FFF0E6;
+  --green:#15A24A; --green-deep:#0E7A36; --green-soft:#E6F7EC;
+  --amber:#F2A60C; --amber-soft:#FEF3DD;
+  --ease:cubic-bezier(.22,.7,.25,1);
+  --sh-sm:0 1px 2px rgba(21,23,43,.05),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh:0 10px 26px -10px rgba(21,23,43,.13),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh-cta:0 8px 18px -6px rgba(251,101,20,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EEF0F8;color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
+button{font-family:inherit}
+.bg-blob{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.5}
+.bg-blob.b1{width:420px;height:420px;background:rgba(99,91,255,.16);top:-140px;left:-120px}
+.bg-blob.b2{width:380px;height:380px;background:rgba(251,101,20,.10);bottom:-120px;right:-120px}
+
+.frame{position:relative;z-index:1;max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg-soft);
+  box-shadow:0 0 0 1px var(--line),0 30px 70px -30px rgba(21,23,43,.35);overflow-x:hidden;padding-bottom:104px}
+@media (min-width:431px){ body{display:flex;justify-content:center;padding:28px 0} .frame{min-height:860px;border-radius:34px} }
+
+.app-header{padding:18px 20px 14px;background:var(--bg);display:flex;align-items:center;gap:12px}
+.back-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line-2);background:#fff;display:grid;place-items:center;
+  cursor:pointer;color:var(--ink-2);flex:none;box-shadow:var(--sh-sm)}
+.back-btn:hover{border-color:var(--indigo);color:var(--indigo)}
+.app-header .htext{flex:1;min-width:0}
+.app-header .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);display:flex;align-items:center;gap:7px}
+.app-header .eyebrow .pp{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.app-header h1{font-size:20px;margin-top:2px}
+
+.content{padding:14px 16px 0;display:flex;flex-direction:column;gap:14px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh-sm)}
+
+/* hero invite card */
+.invite-hero{position:relative;overflow:hidden;border-radius:22px;padding:26px 22px;text-align:center;
+  background:linear-gradient(135deg,#3A32B8,#4F46E5 60%,#7C73FF)}
+.invite-hero .ib1{position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(251,101,20,.32);filter:blur(40px);top:-80px;left:-60px}
+.invite-hero .ib2{position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.16);filter:blur(40px);bottom:-80px;right:-60px}
+.invite-hero>*{position:relative;z-index:1}
+.invite-hero .ih-emoji{font-size:36px;margin-bottom:6px}
+.invite-hero h2{color:#fff;font-size:20px}
+.invite-hero p{color:#D7D4FF;font-size:13.5px;margin-top:6px}
+
+.code-row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  border-radius:13px;padding:13px 14px;margin-top:18px}
+.code-row .code-text{flex:1;font-family:'JetBrains Mono';font-weight:700;font-size:15px;color:#fff;letter-spacing:.04em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.copy-btn{flex:none;background:#fff;color:var(--indigo-deep);border:none;border-radius:9px;padding:9px 14px;
+  font-family:'Plus Jakarta Sans';font-weight:700;font-size:12.5px;cursor:pointer;transition:transform .2s}
+.copy-btn:hover{transform:translateY(-1px)}
+.share-btn{width:100%;margin-top:12px;border:none;border-radius:13px;padding:13px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:14.5px;
+  color:#fff;background:linear-gradient(180deg,#FF7A33,#FB6514);box-shadow:var(--sh-cta);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .2s}
+.share-btn:hover{transform:translateY(-1px)}
+
+/* progress stat */
+.stat-row{display:flex;align-items:center;gap:16px}
+.stat-num{font-family:'Plus Jakarta Sans';font-weight:800;font-size:38px;color:var(--ink);line-height:1}
+.stat-meta{flex:1}
+.stat-meta .sm-lab{font-size:12.5px;color:var(--muted);font-weight:600}
+.stat-meta .sm-sub{font-size:12px;color:var(--indigo);font-weight:700;margin-top:3px}
+.pro-pill{font-size:11px;font-weight:800;color:var(--green-deep);background:var(--green-soft);padding:5px 11px;border-radius:100px;white-space:nowrap}
+
+/* tier cards */
+.tier-card{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;position:relative}
+.tier-card.done{border-color:rgba(21,162,74,.35);background:var(--green-soft)}
+.tier-card.active{border-color:rgba(79,70,229,.35);background:var(--indigo-soft)}
+.tier-ic{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;font-size:21px;background:var(--bg-soft)}
+.tier-card.done .tier-ic{background:var(--green)}
+.tier-meta{flex:1;min-width:0}
+.tier-title{font-size:14px;font-weight:700;color:var(--ink)}
+.tier-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.tier-bar{height:6px;border-radius:4px;background:#E4E7F1;margin-top:8px;overflow:hidden}
+.tier-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--indigo),#7C73FF);transition:width .5s var(--ease)}
+.tier-check{flex:none;width:24px;height:24px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+
+/* how it works */
+.step-row{display:flex;align-items:flex-start;gap:13px;padding:11px 0;border-top:1px solid var(--line)}
+.step-row:first-child{border-top:none}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--indigo-soft);color:var(--indigo-deep);font-weight:800;
+  font-size:12.5px;flex:none;display:grid;place-items:center;font-family:'Plus Jakarta Sans'}
+.step-text{font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.step-text b{color:var(--ink)}
+
+/* demo box */
+.demo-box{border:1.5px dashed var(--line-2);border-radius:16px;padding:14px;text-align:center}
+.demo-box .db-lab{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.demo-btn{width:100%;border:none;border-radius:12px;padding:12px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:13.5px;
+  color:var(--indigo-deep);background:var(--indigo-soft);cursor:pointer;transition:transform .2s}
+.demo-btn:hover{transform:translateY(-1px)}
+.demo-note{font-size:11.5px;color:var(--faint);margin-top:10px;line-height:1.5}
+
+.note-card{font-size:12px;color:var(--faint);line-height:1.6;padding:4px 6px}
+
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center}
+.bn-inner{width:100%;max-width:430px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+  display:flex;padding:9px 6px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px rgba(21,23,43,.25)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border:none;background:none;cursor:pointer;color:var(--faint);
+  position:relative;transition:color .25s;text-decoration:none}
+.nav-btn .nb-ic{width:23px;height:23px;display:grid;place-items:center;transition:transform .25s var(--ease)}
+.nav-btn.active{color:var(--indigo)}
+.nav-btn.active .nb-ic{transform:translateY(-2px)}
+.nav-btn span{font-size:11px;font-weight:700}
+.nav-indicator{position:absolute;top:-9px;left:50%;width:26px;height:3px;border-radius:3px;background:var(--indigo);transform:translateX(-50%) scaleX(0);transition:transform .3s var(--ease)}
+.nav-btn.active .nav-indicator{transform:translateX(-50%) scaleX(1)}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;font-weight:600;
+  padding:11px 18px;border-radius:100px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);opacity:0;transition:.35s var(--ease);z-index:80;white-space:nowrap;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* celebration overlay */
+.celebrate-overlay{position:fixed;inset:0;background:rgba(15,12,30,.6);z-index:200;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.celebrate-overlay.show{opacity:1;pointer-events:auto}
+.celebrate-card{background:#fff;border-radius:24px;padding:32px 26px;text-align:center;max-width:320px;transform:scale(.9);transition:transform .3s var(--ease)}
+.celebrate-overlay.show .celebrate-card{transform:scale(1)}
+.celebrate-emoji{font-size:48px;margin-bottom:10px}
+.celebrate-card h3{font-size:19px}
+.celebrate-card p{color:var(--muted);font-size:13.5px;margin-top:8px;line-height:1.5}
+.celebrate-close{margin-top:18px;width:100%;border:none;border-radius:12px;padding:12px;font-family:'Plus Jakarta Sans';font-weight:700;
+  color:#fff;background:linear-gradient(180deg,#FF7A33,#FB6514);cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-page="profile">
+<div class="bg-blob b1"></div><div class="bg-blob b2"></div>
+
+<div class="frame">
+  <div class="app-header">
+    <button class="back-btn" onclick="window.location.href='profile.html'" aria-label="Back to Profile">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    </button>
+    <div class="htext">
+      <span class="eyebrow"><span class="pp"></span> Refer &amp; Earn</span>
+      <h1>Invite friends, earn Pro</h1>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- INVITE HERO -->
+    <div class="invite-hero reveal">
+      <div class="ib1"></div><div class="ib2"></div>
+      <div class="ih-emoji">🎁</div>
+      <h2>Share your link</h2>
+      <p>Your friends get Revision AI. You get free Pro months.</p>
+      <div class="code-row">
+        <span class="code-text" id="refLink">…</span>
+        <button class="copy-btn" id="copyBtn">Copy</button>
+      </div>
+      <button class="share-btn" id="shareBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg>
+        Share invite link
+      </button>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="card reveal" data-d="1">
+      <div class="stat-row">
+        <div class="stat-num" id="referralCount">0</div>
+        <div class="stat-meta">
+          <div class="sm-lab">Paid referrals</div>
+          <div class="sm-sub" id="nextMilestoneText">3 more to unlock 1 month Pro</div>
+        </div>
+        <span class="pro-pill" id="proPill" style="display:none">Pro active</span>
+      </div>
+    </div>
+
+    <!-- TIERS -->
+    <div class="card reveal" data-d="2">
+      <div style="font-weight:700;font-size:14.5px;margin-bottom:12px">Reward tiers</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="tier-card" id="tier3">
+          <div class="tier-ic">🌱</div>
+          <div class="tier-meta">
+            <div class="tier-title">3 paid referrals</div>
+            <div class="tier-sub">Unlocks <b>1 month</b> of Pro, free</div>
+            <div class="tier-bar"><i id="tier3Bar" style="width:0%"></i></div>
+          </div>
+        </div>
+        <div class="tier-card" id="tier10">
+          <div class="tier-ic">🌳</div>
+          <div class="tier-meta">
+            <div class="tier-title">10 paid referrals</div>
+            <div class="tier-sub">Unlocks <b>6 months</b> of Pro, free</div>
+            <div class="tier-bar"><i id="tier10Bar" style="width:0%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="card reveal" data-d="3">
+      <div style="font-weight:700;font-size:14.5px;margin-bottom:4px">How it works</div>
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-text">Share your link with friends preparing for JEE or NEET.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-text">They sign up and <b>subscribe to a paid plan</b> using your link.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-text">You get free Pro months automatically — no action needed.</div>
+      </div>
+    </div>
+
+    <!-- DEMO (hidden for real students — see demo-flag check below) -->
+    <div class="card reveal" data-d="4" id="referDemoCard" style="display:none">
+      <div class="demo-box">
+        <div class="db-lab">🧪 Try the demo</div>
+        <button class="demo-btn" id="simulateBtn">Simulate a friend subscribing via your link</button>
+        <div class="demo-note">Real-world referral tracking needs a backend to credit your account from a friend's device. This button simulates that moment so you can see the reward trigger.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="celebrate-overlay" id="celebrateOverlay">
+  <div class="celebrate-card">
+    <div class="celebrate-emoji" id="celebrateEmoji">🎉</div>
+    <h3 id="celebrateTitle">Reward unlocked!</h3>
+    <p id="celebrateSub">You just earned 1 month of Pro, free.</p>
+    <button class="celebrate-close" id="celebrateClose">Nice!</button>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <div class="bn-inner">
+    <a class="nav-btn" data-nav="dashboard" href="dashboard.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
+      <span>Dashboard</span></a>
+    <a class="nav-btn" data-nav="plan" href="plan.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <span>Plan</span></a>
+    <a class="nav-btn" data-nav="revision" href="revision.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.5 15"/></svg></span>
+      <span>Revision</span></a>
+    <a class="nav-btn active" data-nav="profile" href="profile.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>
+      <span>Profile</span></a>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="profile-store.js"></script>
+<script>
+if(window.PROFILE) PROFILE.requireAuth();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+(function(){
+  var isDemo = false;
+  try{ isDemo = new URLSearchParams(window.location.search).get('demo')==='1'; }catch(e){}
+  try{ isDemo = isDemo || localStorage.getItem('revisionai_demo_flag_v1')==='1'; }catch(e){}
+  if(isDemo) document.getElementById('referDemoCard').style.display = '';
+})();
+const revs=[...document.querySelectorAll('.reveal')];
+revs.forEach(function(r,i){ if(reduced){ r.classList.add('in'); } else { setTimeout(function(){r.classList.add('in');}, 80+i*90); } });
+
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');}, 2200);
+}
+
+function fmtDate(iso){
+  if(!iso) return '';
+  const d = new Date(iso+'T00:00:00');
+  return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+}
+
+function render(){
+  /* Real referral data from the server now (was 100% client-only before —
+     this is also the only way crediting an actual referrer, who lives on
+     a different account, can ever work). */
+  PROFILE.refreshReferralProgress().then(function(prog){
+    if(!prog) return; // backend unreachable — leave last-rendered state up
+    document.getElementById('refLink').textContent = PROFILE.getReferralLink();
+    document.getElementById('referralCount').textContent = prog.count;
+
+    if(prog.next){
+      document.getElementById('nextMilestoneText').textContent =
+        prog.remainingToNext+' more to unlock '+prog.next.label;
+    } else {
+      document.getElementById('nextMilestoneText').textContent = 'All reward tiers unlocked 🎉';
+    }
+
+    const proPill = document.getElementById('proPill');
+    if(prog.proExpiresAt && prog.isPro){
+      proPill.style.display = '';
+      proPill.textContent = 'Pro until '+fmtDate(prog.proExpiresAt);
+    } else {
+      proPill.style.display = 'none';
+    }
+
+    [{id:'tier3',count:3},{id:'tier10',count:10}].forEach(function(t){
+      const card = document.getElementById(t.id);
+      const bar = document.getElementById(t.id+'Bar');
+      const pct = Math.min(100, Math.round(prog.count/t.count*100));
+      bar.style.width = pct+'%';
+      const isDone = prog.claimedMilestones.indexOf(t.count) !== -1;
+      card.classList.toggle('done', isDone);
+      card.classList.toggle('active', !isDone && prog.count>0 && (t.count===3 || prog.claimedMilestones.indexOf(3)!==-1));
+      let check = card.querySelector('.tier-check');
+      if(isDone && !check){
+        check = document.createElement('div');
+        check.className = 'tier-check';
+        check.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6"><polyline points="20 6 9 17 4 12"/></svg>';
+        card.appendChild(check);
+      } else if(!isDone && check){
+        check.remove();
+      }
+    });
+  }).catch(function(){
+    showToast('Can\'t reach the server — is the backend running?');
+  });
+}
+render();
+
+document.getElementById('copyBtn').addEventListener('click', function(){
+  const link = document.getElementById('refLink').textContent;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(function(){ showToast('Link copied!'); }).catch(function(){ showToast('Could not copy — long-press to copy manually'); });
+  } else {
+    showToast('Could not copy — long-press to copy manually');
+  }
+});
+
+document.getElementById('shareBtn').addEventListener('click', function(){
+  const link = document.getElementById('refLink').textContent;
+  const text = "I'm using Revision AI to stay on top of my JEE/NEET revision — join me!";
+  if(navigator.share){
+    navigator.share({ title:'Revision AI', text:text, url:link }).catch(function(){});
+  } else {
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link);
+    showToast('Link copied — paste it anywhere to share');
+  }
+});
+
+/* This button used to call PROFILE.addPaidReferral(1) and grant Pro to
+   THIS account directly from THIS browser — i.e. it was the self-grant
+   exploit, just packaged as a "demo" feature. That function no longer
+   exists. Real crediting now happens server-side, only when a friend who
+   actually signed up with this link completes a real payment (see
+   backend payment.routes.js -> creditReferral) — which the demo card
+   explains instead of faking. */
+document.getElementById('simulateBtn').addEventListener('click', function(){
+  showToast('Real crediting now needs an actual referred signup + payment — self-granting is the bug we fixed 🙂');
+});
+document.getElementById('celebrateClose').addEventListener('click', function(){
+  document.getElementById('celebrateOverlay').classList.remove('show');
+});
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') document.getElementById('celebrateOverlay').classList.remove('show'); });
+</script>
+</body>
+</html>

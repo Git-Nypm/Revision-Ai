@@ -1,0 +1,14 @@
+{
+  "name": "Revision AI",
+  "short_name": "Revision AI",
+  "description": "Automatic spaced-repetition revision scheduling for JEE & NEET aspirants.",
+  "start_url": "dashboard.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#EEF0F8",
+  "theme_color": "#4F46E5",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

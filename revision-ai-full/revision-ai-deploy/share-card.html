@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revision AI — Share your progress</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#4F46E5" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFFFFF; --bg-soft:#F6F7FB;
+  --ink:#15172B; --ink-2:#33374F; --muted:#5C6178; --faint:#8B90A6;
+  --line:#E8EAF2; --line-2:#DDE0EC;
+  --indigo:#4F46E5; --indigo-deep:#3A32B8; --indigo-soft:#ECEEFF;
+  --orange:#FB6514; --orange-deep:#E2540B;
+  --green:#15A24A; --green-soft:#E6F7EC;
+  --ease:cubic-bezier(.22,.7,.25,1);
+  --sh-sm:0 1px 2px rgba(21,23,43,.05),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh:0 10px 26px -10px rgba(21,23,43,.13),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh-cta:0 8px 18px -6px rgba(251,101,20,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EEF0F8;color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
+button{font-family:inherit}
+.bg-blob{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.5}
+.bg-blob.b1{width:420px;height:420px;background:rgba(99,91,255,.16);top:-140px;left:-120px}
+.bg-blob.b2{width:380px;height:380px;background:rgba(251,101,20,.10);bottom:-120px;right:-120px}
+
+.frame{position:relative;z-index:1;max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg-soft);
+  box-shadow:0 0 0 1px var(--line),0 30px 70px -30px rgba(21,23,43,.35);overflow-x:hidden;padding-bottom:36px}
+@media (min-width:431px){ body{display:flex;justify-content:center;padding:28px 0} .frame{min-height:860px;border-radius:34px} }
+
+.app-header{padding:18px 20px 14px;background:var(--bg);display:flex;align-items:center;gap:12px}
+.back-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line-2);background:#fff;display:grid;place-items:center;
+  cursor:pointer;color:var(--ink-2);flex:none;box-shadow:var(--sh-sm)}
+.back-btn:hover{border-color:var(--indigo);color:var(--indigo)}
+.app-header .htext{flex:1;min-width:0}
+.app-header .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);display:flex;align-items:center;gap:7px}
+.app-header .eyebrow .pp{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.app-header h1{font-size:20px;margin-top:2px}
+
+.content{padding:16px 16px 0;display:flex;flex-direction:column;gap:14px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.canvas-wrap{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--sh);background:#0B0B1A;
+  aspect-ratio:9/16;display:flex;align-items:center;justify-content:center}
+.canvas-wrap canvas{width:100%;height:100%;display:block}
+.canvas-wrap .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7C73FF;font-weight:700;font-size:13px}
+
+.action-row{display:flex;gap:10px}
+.action-btn{flex:1;border:none;border-radius:13px;padding:14px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:14px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s}
+.action-btn:hover{transform:translateY(-1px)}
+.action-btn.primary{color:#fff;background:linear-gradient(180deg,#FF7A33,#FB6514);box-shadow:var(--sh-cta)}
+.action-btn.secondary{color:var(--ink-2);background:#fff;border:1.5px solid var(--line-2)}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh-sm)}
+.card .ct{font-weight:700;font-size:13.5px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:12.5px;line-height:1.6}
+
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;font-weight:600;
+  padding:11px 18px;border-radius:100px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);opacity:0;transition:.35s var(--ease);z-index:80;white-space:nowrap;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg-blob b1"></div><div class="bg-blob b2"></div>
+
+<div class="frame">
+  <div class="app-header">
+    <button class="back-btn" onclick="window.location.href='profile.html'" aria-label="Back to Profile">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    </button>
+    <div class="htext">
+      <span class="eyebrow"><span class="pp"></span> Share</span>
+      <h1>Your tree progress</h1>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="canvas-wrap reveal">
+      <div class="loading" id="loadingLabel">Rendering your card…</div>
+      <canvas id="cardCanvas" width="1080" height="1920"></canvas>
+    </div>
+
+    <div class="action-row reveal" data-d="1">
+      <button class="action-btn secondary" id="shareNativeBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg>
+        Share
+      </button>
+      <button class="action-btn primary" id="downloadBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download
+      </button>
+    </div>
+
+    <div class="card reveal" data-d="2">
+      <div class="ct">📈 This card is real, not generic</div>
+      <p>It's drawn live from your actual revision activity — the tree stage, count, and "you are here" marker all update automatically as you keep studying. Come back anytime for a fresh one.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="profile-store.js"></script>
+<script src="engine.js"></script>
+<script>
+if(window.PROFILE) PROFILE.requireAuth();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revs=[...document.querySelectorAll('.reveal')];
+revs.forEach(function(r,i){ if(reduced){ r.classList.add('in'); } else { setTimeout(function(){r.classList.add('in');}, 80+i*90); } });
+
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');}, 2200);
+}
+
+/* ---------- the stage ladder (exam-aware at the aspirational end) ---------- */
+const profile = PROFILE.get();
+const isJEE = profile.exam === 'JEE';
+const STAGES = [
+  { min:0,   emoji:'🥀', label:'0 Trees' },
+  { min:1,   emoji:'🌱', label:'1 Tree' },
+  { min:10,  emoji:'🌿', label:'10 Trees' },
+  { min:50,  emoji:'🌳', label:'50 Trees' },
+  { min:100, emoji:'🌲', label:'100 Trees' },
+  { min:300, emoji:'🏞️', label:'300 Trees' },
+  { min:500, emoji:'🌄', label:'500 Trees' },
+  { min:750, emoji:'🌳', label:'Forest' },
+  { min:Infinity, emoji:'🎓', label:'Selected', aspirational:true },
+  { min:Infinity, emoji: isJEE ? '⚙️' : '💉', label: isJEE ? 'Engineer' : 'Doctor', aspirational:true }
+];
+
+/* ---------- the real number driving everything ---------- */
+function getTreeCount(){
+  try{ return window.SRE ? SRE.getTotalCompletedCount() : 0; }
+  catch(e){ return 0; }
+}
+function currentStageIndex(count){
+  let idx = 0;
+  for(let i=0;i<STAGES.length;i++){
+    if(STAGES[i].aspirational) break;
+    if(count >= STAGES[i].min) idx = i;
+  }
+  return idx;
+}
+
+/* ---------- canvas drawing helpers ---------- */
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function glow(ctx,x,y,r,color){
+  const g = ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);
+  g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+}
+function centeredText(ctx,text,x,y,font,color,letterSpacing){
+  ctx.font = font; ctx.fillStyle = color; ctx.textAlign='center'; ctx.textBaseline='middle';
+  if(letterSpacing){ ctx.letterSpacing = letterSpacing+'px'; }
+  ctx.fillText(text, x, y);
+  ctx.letterSpacing = '0px';
+}
+function wrapLines(ctx,text,maxWidth,font){
+  ctx.font = font;
+  const words = text.split(' ');
+  const lines = []; let line = '';
+  words.forEach(function(w){
+    const test = line ? line+' '+w : w;
+    if(ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = w; }
+    else line = test;
+  });
+  if(line) lines.push(line);
+  return lines;
+}
+
+function drawCard(){
+  const canvas = document.getElementById('cardCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const count = getTreeCount();
+  const stageIdx = currentStageIndex(count);
+  const stage = STAGES[stageIdx];
+  const firstName = (profile.name || 'Student').split(' ')[0];
+
+  /* background */
+  const bgGrad = ctx.createLinearGradient(0,0,0,H);
+  bgGrad.addColorStop(0,'#0E0B22'); bgGrad.addColorStop(.5,'#0B0B1A'); bgGrad.addColorStop(1,'#100B1F');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0,0,W,H);
+
+  glow(ctx, W*0.18, H*0.10, 420, 'rgba(99,91,255,0.30)');
+  glow(ctx, W*0.88, H*0.30, 380, 'rgba(251,101,20,0.20)');
+  glow(ctx, W*0.5, H*0.92, 480, 'rgba(21,162,74,0.16)');
+
+  /* faint dot grid texture */
+  ctx.fillStyle = 'rgba(255,255,255,0.035)';
+  for(let gx=40; gx<W; gx+=46){ for(let gy=40; gy<H; gy+=46){ ctx.beginPath(); ctx.arc(gx,gy,2.2,0,Math.PI*2); ctx.fill(); } }
+
+  /* brand row */
+  const logoSize = 52, logoX = W/2 - 110, logoY = 78;
+  const logoGrad = ctx.createLinearGradient(logoX,logoY,logoX+logoSize,logoY+logoSize);
+  logoGrad.addColorStop(0,'#4F46E5'); logoGrad.addColorStop(1,'#7C73FF');
+  ctx.fillStyle = logoGrad;
+  roundRect(ctx, logoX, logoY, logoSize, logoSize, 15); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(logoX+16,logoY+27); ctx.lineTo(logoX+23,logoY+36); ctx.lineTo(logoX+38,logoY+16); ctx.stroke();
+  ctx.textAlign='left'; ctx.textBaseline='middle';
+  ctx.font = "700 40px 'Plus Jakarta Sans',Arial,sans-serif"; ctx.fillStyle = '#fff';
+  ctx.fillText('Revision', logoX+logoSize+16, logoY+logoSize/2);
+  const revW = ctx.measureText('Revision').width;
+  ctx.fillStyle = '#FB6514';
+  ctx.fillText('AI', logoX+logoSize+16+revW+2, logoY+logoSize/2);
+
+  /* personalization label */
+  centeredText(ctx, firstName+"'s Tree Progress", W/2, 198, "600 30px 'Inter',Arial,sans-serif", 'rgba(220,218,255,0.75)');
+
+  /* HERO stat */
+  centeredText(ctx, stage.emoji, W/2, 360, "150px 'Segoe UI Emoji','Noto Color Emoji',sans-serif", '#fff');
+  centeredText(ctx, String(count), W/2, 545, "800 150px 'Plus Jakarta Sans',Arial,sans-serif", '#fff');
+  centeredText(ctx, 'TREES PLANTED', W/2, 618, "700 28px 'Plus Jakarta Sans',Arial,sans-serif", '#B6FF3A', 3);
+
+  /* stage pill */
+  ctx.font = "700 26px 'Plus Jakarta Sans',Arial,sans-serif";
+  const pillText = stage.aspirational ? 'NEXT: '+stage.label.toUpperCase() : 'CURRENT STAGE: '+stage.label.toUpperCase();
+  const pillW = ctx.measureText(pillText).width + 56;
+  const pillX = W/2 - pillW/2, pillY = 654;
+  const pillGrad = ctx.createLinearGradient(pillX,pillY,pillX+pillW,pillY);
+  pillGrad.addColorStop(0,'rgba(79,70,229,0.35)'); pillGrad.addColorStop(1,'rgba(124,115,255,0.35)');
+  ctx.fillStyle = pillGrad;
+  roundRect(ctx, pillX, pillY, pillW, 56, 28); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 1.5;
+  roundRect(ctx, pillX, pillY, pillW, 56, 28); ctx.stroke();
+  centeredText(ctx, pillText, W/2, pillY+29, "700 26px 'Plus Jakarta Sans',Arial,sans-serif", '#fff');
+
+  /* headline */
+  let hy = 800;
+  const headlineLines = wrapLines(ctx, 'Every Study Session Plants a Tree 🌱', W-140, "800 62px 'Plus Jakarta Sans',Arial,sans-serif");
+  headlineLines.forEach(function(line, i){
+    centeredText(ctx, line, W/2, hy + i*72, "800 62px 'Plus Jakarta Sans',Arial,sans-serif", '#fff');
+  });
+  hy += headlineLines.length*72 + 18;
+
+  /* subheadline (gradient text) */
+  ctx.save();
+  ctx.font = "700 40px 'Plus Jakarta Sans',Arial,sans-serif"; ctx.textAlign='center'; ctx.textBaseline='middle';
+  const subText = 'Your Forest = Your Consistency';
+  const subGrad = ctx.createLinearGradient(W/2-260, hy, W/2+260, hy);
+  subGrad.addColorStop(0,'#7C73FF'); subGrad.addColorStop(1,'#FB6514');
+  ctx.fillStyle = subGrad;
+  ctx.fillText(subText, W/2, hy);
+  ctx.restore();
+  hy += 70;
+
+  /* progression ladder */
+  const ladderY = hy + 90;
+  const margin = 76;
+  const usableW = W - margin*2;
+  const n = STAGES.length;
+  const stepX = usableW/(n-1);
+  /* connecting line */
+  ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(margin, ladderY); ctx.lineTo(W-margin, ladderY); ctx.stroke();
+  /* achieved portion of the line, glowing */
+  const achievedX = margin + stepX*stageIdx;
+  const lineGrad = ctx.createLinearGradient(margin, 0, achievedX, 0);
+  lineGrad.addColorStop(0,'#4F46E5'); lineGrad.addColorStop(1,'#B6FF3A');
+  ctx.strokeStyle = lineGrad; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(margin, ladderY); ctx.lineTo(achievedX, ladderY); ctx.stroke();
+
+  STAGES.forEach(function(s, i){
+    const cx = margin + stepX*i;
+    const isCurrent = i === stageIdx;
+    const isPast = i < stageIdx;
+    const isLocked = i > stageIdx;
+    const r = isCurrent ? 56 : 38;
+
+    if(isCurrent){
+      glow(ctx, cx, ladderY, 110, 'rgba(182,255,58,0.45)');
+    }
+    ctx.beginPath(); ctx.arc(cx, ladderY, r, 0, Math.PI*2);
+    if(isPast){ ctx.fillStyle = 'rgba(21,162,74,0.85)'; }
+    else if(isCurrent){ ctx.fillStyle = '#fff'; }
+    else { ctx.fillStyle = 'rgba(255,255,255,0.07)'; }
+    ctx.fill();
+    if(isCurrent){ ctx.strokeStyle = '#B6FF3A'; ctx.lineWidth = 5; ctx.stroke(); }
+
+    ctx.font = (isCurrent ? '46px' : isLocked ? '30px' : '34px') + " 'Segoe UI Emoji','Noto Color Emoji',sans-serif";
+    ctx.globalAlpha = isLocked ? 0.45 : 1;
+    centeredText(ctx, s.emoji, cx, ladderY+2, ctx.font, '#000');
+    ctx.globalAlpha = 1;
+
+    if(isCurrent){
+      centeredText(ctx, 'YOU ARE HERE', cx, ladderY-96, "800 22px 'Plus Jakarta Sans',Arial,sans-serif", '#B6FF3A', 1.5);
+    }
+  });
+
+  /* motivational line */
+  centeredText(ctx, '"The biggest forest wasn\'t built in a day."', W/2, ladderY+150, "italic 500 32px 'Inter',Arial,sans-serif", 'rgba(220,218,255,0.65)');
+
+  /* challenge banner */
+  const cbY = ladderY + 230, cbH = 130, cbW = W-120, cbX = 60;
+  const cbGrad = ctx.createLinearGradient(cbX,cbY,cbX+cbW,cbY+cbH);
+  cbGrad.addColorStop(0,'#4F46E5'); cbGrad.addColorStop(1,'#FB6514');
+  ctx.fillStyle = cbGrad;
+  roundRect(ctx, cbX, cbY, cbW, cbH, 26); ctx.fill();
+  centeredText(ctx, '🌱 How many trees have', W/2, cbY+48, "800 38px 'Plus Jakarta Sans',Arial,sans-serif", '#fff');
+  centeredText(ctx, 'YOU planted today?', W/2, cbY+94, "800 38px 'Plus Jakarta Sans',Arial,sans-serif", '#fff');
+
+  /* footer */
+  centeredText(ctx, 'Track your forest at Revision AI', W/2, H-86, "600 28px 'Inter',Arial,sans-serif", 'rgba(220,218,255,0.55)');
+  centeredText(ctx, (profile.exam||'NEET')+' '+(profile.examYear||''), W/2, H-44, "700 26px 'JetBrains Mono',monospace", 'rgba(182,255,58,0.85)');
+
+  document.getElementById('loadingLabel').style.display = 'none';
+}
+
+/* draw once SRE + fonts are ready */
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(drawCard);
+} else {
+  drawCard();
+}
+setTimeout(drawCard, 250); // re-draw once webfonts are guaranteed applied
+
+/* ---------- download / share ---------- */
+document.getElementById('downloadBtn').addEventListener('click', function(){
+  const canvas = document.getElementById('cardCanvas');
+  canvas.toBlob(function(blob){
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'my-tree-progress.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    showToast('Saved — share it to your story! 🌱');
+  }, 'image/png');
+});
+
+document.getElementById('shareNativeBtn').addEventListener('click', function(){
+  const canvas = document.getElementById('cardCanvas');
+  canvas.toBlob(function(blob){
+    const file = new File([blob], 'my-tree-progress.png', { type: 'image/png' });
+    if(navigator.share && navigator.canShare && navigator.canShare({ files:[file] })){
+      navigator.share({ files:[file], title:'My Revision AI tree progress', text:'Every study session plants a tree 🌱' }).catch(function(){});
+    } else {
+      showToast('Sharing not supported here — try Download instead');
+    }
+  }, 'image/png');
+});
+</script>
+</body>
+</html>

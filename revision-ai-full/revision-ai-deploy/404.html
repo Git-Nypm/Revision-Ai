@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revision AI — Page not found</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#15172B; --ink-2:#33374F; --muted:#5C6178; --faint:#8B90A6;
+  --line:#E8EAF2; --indigo:#4F46E5; --indigo-soft:#ECEEFF;
+  --orange:#FB6514; --sh-cta:0 10px 22px -8px rgba(251,101,20,.5);
+  --ease:cubic-bezier(.22,.7,.25,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EEF0F8;color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:15.5px;line-height:1.5;
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;-webkit-font-smoothing:antialiased}
+h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.bg-blob{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.55}
+.bg-blob.b1{width:420px;height:420px;background:rgba(99,91,255,.16);top:-150px;left:-130px}
+.bg-blob.b2{width:380px;height:380px;background:rgba(251,101,20,.10);bottom:-130px;right:-130px}
+.card{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:24px;padding:44px 32px;
+  max-width:420px;text-align:center;box-shadow:0 10px 28px -10px rgba(21,23,43,.14)}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:16px;justify-content:center;margin-bottom:22px}
+.brand .glyph{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--indigo),#7C73FF);position:relative;flex:none}
+.brand .glyph::after{content:"";position:absolute;left:10px;top:6px;width:5px;height:9px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(42deg)}
+.brand .ai{color:var(--orange)}
+.illust{width:120px;height:120px;margin:0 auto 18px}
+.illust .ring{stroke-dasharray:6 8;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.code{font-family:'Plus Jakarta Sans';font-weight:800;font-size:56px;background:linear-gradient(100deg,var(--indigo),#7C73FF);
+  -webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+h1{font-size:21px;margin:10px 0 8px}
+p{color:var(--muted);font-size:14px;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:13px;padding:13px 24px;
+  font-family:'Plus Jakarta Sans';font-weight:700;font-size:14.5px;color:#fff;background:linear-gradient(180deg,#FF7A33,#FB6514);
+  box-shadow:var(--sh-cta);text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.secondary{display:block;margin-top:16px;font-size:13px;color:var(--indigo);font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.illust .ring{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg-blob b1"></div><div class="bg-blob b2"></div>
+<div class="card">
+  <div class="brand"><span class="glyph"></span>Revision<span class="ai">AI</span></div>
+  <svg class="illust" viewBox="0 0 120 120" fill="none">
+    <circle class="ring" cx="60" cy="60" r="50" stroke="#DDE0EC" stroke-width="2" fill="none"/>
+    <circle cx="60" cy="60" r="34" fill="#ECEEFF"/>
+    <path d="M48 60h24M60 48v24" stroke="#4F46E5" stroke-width="3.5" stroke-linecap="round" transform="rotate(45 60 60)"/>
+  </svg>
+  <div class="code">404</div>
+  <h1>This page took a wrong turn</h1>
+  <p>The page you're looking for doesn't exist, moved, or you're not signed in yet.</p>
+  <a class="btn" href="dashboard.html">Go to Dashboard
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </a>
+  <a class="secondary" href="auth.html">Or go to login</a>
+</div>
+</body>
+</html>

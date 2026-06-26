@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revision AI — Set up your plan</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFFFFF; --bg-soft:#F6F7FB; --bg-indigo:#F1F2FE;
+  --ink:#15172B; --ink-2:#33374F; --muted:#5C6178; --faint:#8B90A6;
+  --line:#E8EAF2; --line-2:#DDE0EC;
+  --indigo:#4F46E5; --indigo-deep:#3A32B8; --indigo-soft:#ECEEFF;
+  --orange:#FB6514; --orange-soft:#FFF0E6;
+  --green:#15A24A; --green-soft:#E6F7EC;
+  --red:#E5484D; --red-soft:#FDEDED;
+  --amber:#F2A60C;
+  --teal:#0EA5A8; --teal-soft:#E3F6F6;
+  --ease:cubic-bezier(.22,.7,.25,1);
+  --sh-sm:0 1px 2px rgba(21,23,43,.05),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh:0 10px 28px -10px rgba(21,23,43,.14),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh-cta:0 10px 22px -8px rgba(251,101,20,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:linear-gradient(180deg,#FBFBFE,#F1F2FA 60%,#F6F7FB);
+  color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;line-height:1.1;font-weight:800;color:var(--ink)}
+button{font-family:inherit}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ambient blobs */
+.blob{position:fixed;border-radius:50%;filter:blur(80px);z-index:0;pointer-events:none;opacity:.55}
+.blob.b1{width:480px;height:480px;background:rgba(99,91,255,.16);top:-160px;right:-120px}
+.blob.b2{width:420px;height:420px;background:rgba(251,101,20,.10);bottom:-160px;left:-120px}
+
+/* shell */
+.shell{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 20px 40px}
+.topbar{width:100%;max-width:640px;display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.back-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line-2);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink-2);flex:none;box-shadow:var(--sh-sm);transition:.2s var(--ease);visibility:hidden}
+.back-btn.show{visibility:visible}
+.back-btn:hover{border-color:var(--indigo);color:var(--indigo)}
+.brand-mini{display:flex;align-items:center;gap:9px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:16px;margin-right:auto}
+.brand-mini .g{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--indigo),#6D62FF);position:relative;flex:none}
+.brand-mini .g::after{content:"";position:absolute;left:10px;top:6px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.brand-mini .ai{color:var(--orange)}
+.skip{font-size:13.5px;font-weight:600;color:var(--faint);cursor:pointer}
+.skip:hover{color:var(--ink-2)}
+
+/* stepper */
+.stepper{width:100%;max-width:640px;display:flex;align-items:center;margin:18px 0 6px}
+.step-item{display:flex;align-items:center;gap:10px;flex:1}
+.step-item:last-child{flex:none}
+.s-dot{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:800;
+  background:#fff;border:2px solid var(--line-2);color:var(--faint);transition:all .45s var(--ease);position:relative;font-family:'Plus Jakarta Sans'}
+.s-dot.active{border-color:var(--indigo);color:var(--indigo);box-shadow:0 0 0 5px var(--indigo-soft)}
+.s-dot.done{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.s-dot.done svg{width:14px;height:14px}
+.s-label{font-size:12.5px;font-weight:700;color:var(--faint);white-space:nowrap;display:none}
+.s-dot.active ~ .s-label, .step-item .s-dot.active + .s-label{color:var(--indigo)}
+.s-line{flex:1;height:3px;background:var(--line-2);border-radius:2px;margin:0 4px;position:relative;overflow:hidden}
+.s-line i{position:absolute;inset:0;background:var(--indigo);border-radius:2px;width:0%;transition:width .6s var(--ease)}
+.s-line.done i{width:100%}
+
+/* card / stage */
+.stage{width:100%;max-width:640px;position:relative;margin-top:22px;min-height:560px}
+.panel{position:absolute;inset:0;width:100%;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh);
+  padding:38px 36px 32px;transition:transform .5s var(--ease),opacity .4s var(--ease);}
+.panel.hidden-r{opacity:0;transform:translateX(48px) scale(.98);pointer-events:none}
+.panel.hidden-l{opacity:0;transform:translateX(-48px) scale(.98);pointer-events:none}
+.panel.active{opacity:1;transform:none;position:relative}
+
+.p-head{text-align:center;margin-bottom:28px}
+.p-eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);display:inline-flex;align-items:center;gap:8px;margin-bottom:10px}
+.p-eyebrow .pp{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.p-head h2{font-size:clamp(23px,3.6vw,28px)}
+.p-head p{color:var(--muted);font-size:15px;margin-top:8px;max-width:420px;margin-inline:auto}
+
+/* ===== STEP 1: exam cards ===== */
+.exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}
+.exam-card{position:relative;border:2px solid var(--line);border-radius:20px;padding:22px 18px 20px;cursor:pointer;background:#fff;
+  transition:border-color .25s,box-shadow .25s,transform .2s var(--ease);text-align:center;overflow:hidden}
+.exam-card:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.exam-card.sel{border-color:var(--indigo);box-shadow:0 14px 30px -14px rgba(79,70,229,.35)}
+.exam-card .badge-check{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:var(--indigo);
+  display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.exam-card.sel .badge-check{transform:scale(1)}
+.exam-card .badge-check svg{width:13px;height:13px}
+.exam-ico{width:84px;height:84px;margin:4px auto 14px;display:block}
+.exam-card h3{font-size:18px;margin-bottom:4px}
+.exam-card .tag{font-size:12.5px;color:var(--muted);font-weight:500}
+.exam-card .full{font-size:11px;color:var(--faint);margin-top:10px;font-weight:600;letter-spacing:.02em}
+
+/* JEE icon parts */
+.jee-orbit{transform-origin:42px 42px;animation:spin 7s linear infinite}
+.jee-orbit2{transform-origin:42px 42px;animation:spin 11s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.exam-card:hover .jee-orbit, .exam-card.sel .jee-orbit{animation-play-state:running}
+/* NEET icon */
+.neet-pulse{stroke-dasharray:140;stroke-dashoffset:140;animation:draw 2.6s var(--ease) infinite}
+@keyframes draw{0%{stroke-dashoffset:140}45%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+.neet-heart{transform-origin:center;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.12)}40%{transform:scale(1)}}
+
+.continue-zone{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:16px;
+  padding:15px 30px;border-radius:13px;border:none;cursor:pointer;width:100%;max-width:320px;transition:transform .2s var(--ease),box-shadow .25s,opacity .2s}
+.btn-cta{color:#fff;background:linear-gradient(180deg,#FF7A33,#FB6514);box-shadow:var(--sh-cta)}
+.btn-cta:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn-cta:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 16px 30px -8px rgba(251,101,20,.6)}
+.hint{font-size:12.5px;color:var(--faint);font-weight:500}
+
+/* ===== STEP 2: date ===== */
+.cal-illust{width:170px;height:140px;margin:0 auto 8px;display:block}
+.date-field-wrap{max-width:360px;margin:6px auto 0}
+.date-field{position:relative;border:2px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:14px;
+  transition:border-color .25s,box-shadow .25s;background:#fff}
+.date-field:focus-within{border-color:var(--indigo);box-shadow:0 0 0 4px var(--indigo-soft)}
+.date-field svg{flex:none;color:var(--indigo)}
+.date-field input{border:none;outline:none;font-family:'Plus Jakarta Sans';font-weight:700;font-size:16px;color:var(--ink);flex:1;background:none;width:100%}
+.quick-dates{display:flex;gap:9px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.qd{font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:100px;border:1.5px solid var(--line-2);background:#fff;color:var(--ink-2);cursor:pointer;transition:.2s}
+.qd:hover{border-color:var(--indigo);color:var(--indigo)}
+.qd.sel{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.countdown-card{margin:22px auto 0;max-width:360px;border-radius:18px;background:var(--indigo-soft);padding:18px 22px;
+  display:flex;align-items:center;justify-content:space-between;opacity:0;transform:translateY(8px);transition:.5s var(--ease)}
+.countdown-card.show{opacity:1;transform:none}
+.countdown-card .cd-num{font-family:'Plus Jakarta Sans';font-weight:800;font-size:34px;color:var(--indigo-deep);line-height:1}
+.countdown-card .cd-lab{font-size:12.5px;color:var(--indigo-deep);font-weight:600;opacity:.85}
+.countdown-card .cd-right{text-align:right}
+.countdown-card .cd-exam{font-size:12px;font-weight:700;color:var(--indigo-deep);background:#fff;padding:5px 11px;border-radius:8px}
+
+/* ===== STEP 3: hours bar ===== */
+.hours-display{text-align:center;margin-bottom:6px}
+.hours-num{font-family:'Plus Jakarta Sans';font-weight:800;font-size:52px;color:var(--ink);line-height:1;transition:color .3s}
+.hours-num small{font-size:18px;color:var(--faint);font-weight:600}
+.hours-msg{font-size:13.5px;font-weight:600;margin-top:4px;height:18px;transition:color .3s}
+.bars-wrap{margin:40px auto 4px;max-width:560px;position:relative;padding-top:38px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:150px;padding:0 2px;cursor:pointer;user-select:none;touch-action:none}
+.bar{flex:1;min-width:6px;border-radius:4px 4px 2px 2px;background:#E4E7F1;transition:background .25s,transform .15s;transform-origin:bottom;height:8%}
+.bar.fill{background:linear-gradient(180deg,#7C73FF,var(--indigo))}
+.bar.peak{background:linear-gradient(180deg,#FF935C,var(--orange))}
+.bar:hover{filter:brightness(1.05)}
+.scale-row{display:flex;justify-content:space-between;margin-top:10px;padding:0 2px}
+.scale-row span{font-size:11px;color:var(--faint);font-weight:600}
+.thumb-bubble{position:absolute;top:0;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:'Plus Jakarta Sans';
+  font-weight:700;font-size:12.5px;padding:5px 10px;border-radius:8px;white-space:nowrap;transition:left .12s linear;pointer-events:none}
+.thumb-bubble::after{content:"";position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:8px;height:8px;background:var(--ink);
+  clip-path:polygon(0 0,100% 0,50% 100%)}
+.preset-row{display:flex;gap:9px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.preset{font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:100px;border:1.5px solid var(--line-2);background:#fff;color:var(--ink-2);cursor:pointer;transition:.2s}
+.preset:hover{border-color:var(--indigo);color:var(--indigo)}
+
+/* ===== STEP 4: summary ===== */
+.success-wrap{text-align:center;padding-top:6px}
+.check-ring{width:88px;height:88px;margin:0 auto 18px;position:relative}
+.check-ring svg{width:100%;height:100%}
+.check-ring .ring{stroke-dasharray:264;stroke-dashoffset:264;animation:ringdraw 1s var(--ease) forwards .1s}
+.check-ring .tick{stroke-dasharray:36;stroke-dashoffset:36;animation:tickdraw .5s var(--ease) forwards .9s}
+@keyframes ringdraw{to{stroke-dashoffset:0}}
+@keyframes tickdraw{to{stroke-dashoffset:0}}
+.recap{display:flex;flex-direction:column;gap:12px;margin-top:26px;max-width:420px;margin-inline:auto}
+.recap-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--bg-soft);text-align:left;
+  opacity:0;transform:translateY(10px);transition:.5s var(--ease)}
+.recap-row.show{opacity:1;transform:none}
+.recap-ic{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center;background:#fff;box-shadow:var(--sh-sm)}
+.recap-meta{flex:1}
+.recap-lab{font-size:11.5px;color:var(--faint);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.recap-val{font-family:'Plus Jakarta Sans';font-weight:700;font-size:15px;color:var(--ink);margin-top:2px}
+.recap-edit{font-size:12px;font-weight:700;color:var(--indigo);cursor:pointer;flex:none}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+
+@media (max-width:520px){
+  .panel{padding:28px 20px 26px;border-radius:20px}
+  .exam-card{padding:18px 12px 16px}.exam-ico{width:68px;height:68px}
+  .stage{min-height:600px}
+  .countdown-card{flex-direction:column;gap:10px;text-align:center}.countdown-card .cd-right{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<canvas id="confetti"></canvas>
+
+<div class="shell">
+  <div class="topbar">
+    <button class="back-btn" id="backBtn" aria-label="Back"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+    <span class="brand-mini"><span class="g"></span>Revision<span class="ai">AI</span></span>
+    <span class="skip" id="skipBtn">Skip for now</span>
+  </div>
+
+  <div class="stepper">
+    <div class="step-item">
+      <div class="s-dot active" id="dot1">1</div>
+    </div>
+    <div class="s-line" id="line1"><i></i></div>
+    <div class="step-item">
+      <div class="s-dot" id="dot2">2</div>
+    </div>
+    <div class="s-line" id="line2"><i></i></div>
+    <div class="step-item">
+      <div class="s-dot" id="dot3">3</div>
+    </div>
+    <div class="s-line" id="line3"><i></i></div>
+    <div class="step-item">
+      <div class="s-dot" id="dot4">4</div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+
+    <!-- STEP 1 — EXAM -->
+    <section class="panel active" data-step="1">
+      <div class="p-head">
+        <span class="p-eyebrow"><span class="pp"></span> Step 1 of 3</span>
+        <h2>Which exam are you preparing for?</h2>
+        <p>We'll tailor your revision cycle, subjects, and pacing to match.</p>
+      </div>
+
+      <div class="exam-grid">
+        <div class="exam-card" data-exam="JEE" tabindex="0">
+          <div class="badge-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <svg class="exam-ico" viewBox="0 0 84 84" fill="none">
+            <circle cx="42" cy="42" r="40" fill="#ECEEFF"/>
+            <g class="jee-orbit">
+              <ellipse cx="42" cy="42" rx="30" ry="13" stroke="#4F46E5" stroke-width="2" fill="none" opacity=".55"/>
+              <circle cx="72" cy="42" r="3.2" fill="#FB6514"/>
+            </g>
+            <g class="jee-orbit2">
+              <ellipse cx="42" cy="42" rx="30" ry="13" stroke="#6D62FF" stroke-width="2" fill="none" opacity=".4" transform="rotate(60 42 42)"/>
+              <circle cx="42" cy="13.2" r="2.6" fill="#4F46E5" transform="rotate(60 42 42)"/>
+            </g>
+            <circle cx="42" cy="42" r="9" fill="#4F46E5"/>
+            <path d="M38 42h8M42 38v8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <h3>JEE</h3>
+          <div class="tag">Engineering aspirants</div>
+          <div class="full">Physics · Chemistry · Maths</div>
+        </div>
+
+        <div class="exam-card" data-exam="NEET" tabindex="0">
+          <div class="badge-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <svg class="exam-ico" viewBox="0 0 84 84" fill="none">
+            <circle cx="42" cy="42" r="40" fill="#E3F6F6"/>
+            <g class="neet-heart">
+              <path d="M42 58S22 46 22 32a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 14-20 26-20 26Z" fill="#0EA5A8" opacity=".18"/>
+            </g>
+            <polyline class="neet-pulse" points="16,44 26,44 30,32 36,54 41,38 45,44 68,44" fill="none" stroke="#0EA5A8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>NEET</h3>
+          <div class="tag">Medical aspirants</div>
+          <div class="full">Physics · Chemistry · Biology</div>
+        </div>
+      </div>
+
+      <div class="continue-zone">
+        <button class="btn btn-cta" id="next1" disabled>Continue</button>
+        <span class="hint">You can change this anytime in settings</span>
+      </div>
+    </section>
+
+    <!-- STEP 2 — DATE -->
+    <section class="panel hidden-r" data-step="2">
+      <div class="p-head">
+        <span class="p-eyebrow"><span class="pp"></span> Step 2 of 3</span>
+        <h2>When's your exam?</h2>
+        <p>Your revision cycle and recovery windows are paced against this date.</p>
+      </div>
+
+      <svg class="cal-illust" viewBox="0 0 170 140" fill="none">
+        <rect x="25" y="22" width="120" height="100" rx="14" fill="#fff" stroke="#DDE0EC" stroke-width="2"/>
+        <rect x="25" y="22" width="120" height="30" rx="14" fill="#4F46E5"/>
+        <rect x="25" y="38" width="120" height="14" fill="#4F46E5"/>
+        <rect x="48" y="12" width="8" height="22" rx="4" fill="#3A32B8"/>
+        <rect x="114" y="12" width="8" height="22" rx="4" fill="#3A32B8"/>
+        <g fill="#DDE0EC"><circle cx="48" cy="68" r="4"/><circle cx="68" cy="68" r="4"/><circle cx="88" cy="68" r="4"/><circle cx="108" cy="68" r="4"/><circle cx="128" cy="68" r="4"/>
+        <circle cx="48" cy="88" r="4"/><circle cx="68" cy="88" r="4"/><circle cx="108" cy="88" r="4"/><circle cx="128" cy="88" r="4"/>
+        <circle cx="48" cy="108" r="4"/><circle cx="68" cy="108" r="4"/><circle cx="88" cy="108" r="4"/></g>
+        <circle id="calMark" cx="88" cy="88" r="9" fill="#FB6514"/>
+        <path d="M84.5 88l2.3 2.6L92 84.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+
+      <div class="date-field-wrap">
+        <label class="date-field">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <input type="date" id="examDate" />
+        </label>
+        <div class="quick-dates" id="quickDates"></div>
+      </div>
+
+      <div class="countdown-card" id="cdCard">
+        <div>
+          <div class="cd-num"><span id="cdNum">0</span></div>
+          <div class="cd-lab">days left to prepare</div>
+        </div>
+        <div class="cd-right">
+          <div class="cd-exam" id="cdExam">JEE 2026</div>
+        </div>
+      </div>
+
+      <div class="continue-zone">
+        <button class="btn btn-cta" id="next2" disabled>Continue</button>
+        <span class="hint">We'll recalculate this if you ever change it</span>
+      </div>
+    </section>
+
+    <!-- STEP 3 — HOURS -->
+    <section class="panel hidden-r" data-step="3">
+      <div class="p-head">
+        <span class="p-eyebrow"><span class="pp"></span> Step 3 of 3</span>
+        <h2>How many hours can you study daily?</h2>
+        <p>Be realistic — Revision AI builds around what you can actually sustain.</p>
+      </div>
+
+      <div class="hours-display">
+        <div class="hours-num"><span id="hrNum">6.0</span><small> hrs / day</small></div>
+        <div class="hours-msg" id="hrMsg">A solid, sustainable pace</div>
+      </div>
+
+      <div class="bars-wrap">
+        <div class="thumb-bubble" id="thumbBubble" style="left:50%">6h 0m</div>
+        <div class="bars" id="bars"></div>
+        <div class="scale-row"><span>0h</span><span>2h</span><span>4h</span><span>6h</span><span>8h</span><span>10h</span><span>12h</span></div>
+      </div>
+
+      <div class="preset-row">
+        <span class="preset" data-h="3">Light · 3h</span>
+        <span class="preset" data-h="6">Balanced · 6h</span>
+        <span class="preset" data-h="9">Intensive · 9h</span>
+        <span class="preset" data-h="12">Max · 12h</span>
+      </div>
+
+      <div class="continue-zone">
+        <button class="btn btn-cta" id="next3">Build my plan</button>
+        <span class="hint">You can adjust this anytime — life happens</span>
+      </div>
+    </section>
+
+    <!-- STEP 4 — SUCCESS -->
+    <section class="panel hidden-r" data-step="4">
+      <div class="success-wrap">
+        <div class="check-ring">
+          <svg viewBox="0 0 88 88" fill="none">
+            <circle class="ring" cx="44" cy="44" r="42" stroke="#15A24A" stroke-width="4" stroke-linecap="round"/>
+            <path class="tick" d="M28 45l11 11 21-23" stroke="#15A24A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="p-eyebrow" style="justify-content:center"><span class="pp"></span> You're all set</span>
+        <h2>Your plan is ready to build.</h2>
+        <p style="color:var(--muted);font-size:15px;margin-top:8px">Here's what we'll use to set up your revision cycle.</p>
+
+        <div class="recap" id="recap">
+          <div class="recap-row" id="recapExam">
+            <div class="recap-ic" id="recapExamIco"></div>
+            <div class="recap-meta"><div class="recap-lab">Exam</div><div class="recap-val" id="recapExamVal">—</div></div>
+            <span class="recap-edit" data-goto="1">Edit</span>
+          </div>
+          <div class="recap-row" id="recapDate">
+            <div class="recap-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <div class="recap-meta"><div class="recap-lab">Exam date</div><div class="recap-val" id="recapDateVal">—</div></div>
+            <span class="recap-edit" data-goto="2">Edit</span>
+          </div>
+          <div class="recap-row" id="recapHours">
+            <div class="recap-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FB6514" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <div class="recap-meta"><div class="recap-lab">Daily study time</div><div class="recap-val" id="recapHoursVal">—</div></div>
+            <span class="recap-edit" data-goto="3">Edit</span>
+          </div>
+        </div>
+
+        <div class="continue-zone" style="margin-top:30px">
+          <button class="btn btn-cta" id="finishBtn">Take me to my dashboard</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="profile-store.js"></script>
+<script>
+if(window.PROFILE) PROFILE.requireAuth();
+const state = { exam:null, date:null, hours:6 };
+let current = 1;
+const panels = [...document.querySelectorAll('.panel')];
+const dots = [1,2,3,4].map(n=>document.getElementById('dot'+n));
+const lines = [1,2,3].map(n=>document.getElementById('line'+n));
+const backBtn = document.getElementById('backBtn');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function goTo(step, dir){
+  const from = panels.find(p=>+p.dataset.step===current);
+  const to = panels.find(p=>+p.dataset.step===step);
+  if(dir==='fwd'){ from.classList.remove('active'); from.classList.add('hidden-l'); from.classList.remove('hidden-r'); }
+  else { from.classList.remove('active'); from.classList.add('hidden-r'); from.classList.remove('hidden-l'); }
+  to.classList.remove('hidden-l','hidden-r'); to.classList.add('active');
+  current = step;
+  updateStepper();
+  backBtn.classList.toggle('show', step>1 && step<4);
+  document.getElementById('skipBtn').style.visibility = step===4?'hidden':'visible';
+  window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+  if(step===4) renderRecap();
+}
+function updateStepper(){
+  dots.forEach((d,i)=>{
+    const n=i+1;
+    d.classList.remove('active','done');
+    if(n<current){ d.classList.add('done'); d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6"><polyline points="20 6 9 17 4 12"/></svg>'; }
+    else if(n===current){ d.classList.add('active'); d.textContent=n; }
+    else { d.textContent=n; }
+  });
+  lines.forEach((l,i)=> l.classList.toggle('done', (i+1) < current));
+}
+
+/* ===== STEP 1: exam selection ===== */
+const examCards = document.querySelectorAll('.exam-card');
+const next1 = document.getElementById('next1');
+examCards.forEach(card=>{
+  card.addEventListener('click',()=>{
+    examCards.forEach(c=>c.classList.remove('sel'));
+    card.classList.add('sel');
+    state.exam = card.dataset.exam;
+    next1.disabled=false;
+  });
+  card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); card.click(); } });
+});
+next1.addEventListener('click',()=>{ buildQuickDates(); goTo(2,'fwd'); });
+
+/* ===== STEP 2: date ===== */
+const dateInput = document.getElementById('examDate');
+const cdCard = document.getElementById('cdCard');
+const cdNum = document.getElementById('cdNum');
+const cdExam = document.getElementById('cdExam');
+const next2 = document.getElementById('next2');
+const quickDatesWrap = document.getElementById('quickDates');
+const calMark = document.getElementById('calMark');
+
+const today = new Date();
+/* Local-time date string — was toISOString() (UTC), which drifts a day
+   off near midnight in IST and disagreed with profile-store/engine.js,
+   which both already use local-time date strings. */
+function fmt(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+dateInput.min = fmt(today);
+
+function buildQuickDates(){
+  quickDatesWrap.innerHTML='';
+  const offsets = state.exam==='JEE' ? [90,150,210] : [120,180,240];
+  const labels = ['In 3 months','In 5 months','In 7 months'];
+  offsets.forEach((off,i)=>{
+    const d=new Date(today); d.setDate(d.getDate()+off);
+    const chip=document.createElement('span');
+    chip.className='qd'; chip.textContent=labels[i];
+    chip.addEventListener('click',()=>{
+      [...quickDatesWrap.children].forEach(c=>c.classList.remove('sel'));
+      chip.classList.add('sel');
+      dateInput.value = fmt(d);
+      dateInput.dispatchEvent(new Event('change'));
+    });
+    quickDatesWrap.appendChild(chip);
+  });
+}
+
+function animateCount(el,target,dur=900){
+  if(reduced){ el.textContent=target; return; }
+  const s=performance.now();
+  (function t(now){ const p=Math.min((now-s)/dur,1), e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(target*e); if(p<1) requestAnimationFrame(t); })(s);
+}
+
+dateInput.addEventListener('change',()=>{
+  if(!dateInput.value){ next2.disabled=true; cdCard.classList.remove('show'); return; }
+  const d = new Date(dateInput.value+'T00:00:00');
+  const diffDays = Math.ceil((d-today)/(1000*60*60*24));
+  state.date = dateInput.value;
+  next2.disabled = diffDays<=0;
+  if(diffDays>0){
+    animateCount(cdNum, diffDays);
+    cdExam.textContent = (state.exam||'Exam') + ' ' + d.getFullYear();
+    cdCard.classList.add('show');
+    calMark.setAttribute('r','9');
+    if(!reduced){ calMark.animate([{transform:'scale(0.4)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out'}); }
+  }
+});
+next2.addEventListener('click',()=>goTo(3,'fwd'));
+
+/* ===== STEP 3: hours bar ===== */
+const barsWrap = document.getElementById('bars');
+const hrNum = document.getElementById('hrNum');
+const hrMsg = document.getElementById('hrMsg');
+const thumbBubble = document.getElementById('thumbBubble');
+const TOTAL = 25; // 0 to 12 in 0.5 steps
+let bars = [];
+for(let i=0;i<TOTAL;i++){
+  const b=document.createElement('div');
+  b.className='bar'; b.dataset.i=i;
+  barsWrap.appendChild(b); bars.push(b);
+}
+function hoursMsg(h){
+  if(h<=1.5) return ['Just getting started','var(--faint)'];
+  if(h<=4) return ['A gentle, steady pace','var(--teal)'];
+  if(h<=7) return ['A solid, sustainable pace','var(--indigo)'];
+  if(h<=10) return ['An intensive, focused pace','var(--orange)'];
+  return ['Maximum effort — protect your sleep','var(--red)'];
+}
+function renderHours(h, animate){
+  const idx = Math.round(h/0.5); // 0..24
+  bars.forEach((b,i)=>{
+    const filled = i<=idx;
+    b.classList.toggle('fill', filled && h<10);
+    b.classList.toggle('peak', filled && h>=10);
+    const minH = 8, maxH=100;
+    const pct = minH + (maxH-minH) * (i/(TOTAL-1));
+    if(animate && !reduced){
+      requestAnimationFrame(()=>{ b.style.height = filled? pct+'%' : Math.max(minH,pct*0.35)+'%'; });
+    } else {
+      b.style.height = filled? pct+'%' : Math.max(8,pct*0.35)+'%';
+    }
+  });
+  const hh=Math.floor(h), mm=Math.round((h-hh)*60);
+  hrNum.textContent = h.toFixed(1);
+  thumbBubble.textContent = hh+'h '+mm+'m';
+  thumbBubble.style.left = (idx/(TOTAL-1)*100)+'%';
+  const [msg,color] = hoursMsg(h);
+  hrMsg.textContent = msg; hrMsg.style.color = color;
+  state.hours = h;
+}
+function hoursFromClientX(clientX){
+  const r = barsWrap.getBoundingClientRect();
+  let p = (clientX - r.left)/r.width; p = Math.max(0,Math.min(1,p));
+  const idx = Math.round(p*(TOTAL-1));
+  return idx*0.5;
+}
+let dragging=false;
+barsWrap.addEventListener('pointerdown',e=>{ dragging=true; renderHours(hoursFromClientX(e.clientX), false); barsWrap.setPointerCapture(e.pointerId); });
+barsWrap.addEventListener('pointermove',e=>{ if(dragging) renderHours(hoursFromClientX(e.clientX), false); });
+barsWrap.addEventListener('pointerup',()=>dragging=false);
+document.querySelectorAll('.preset').forEach(p=>{
+  p.addEventListener('click',()=>renderHours(+p.dataset.h, false));
+});
+document.getElementById('next3').addEventListener('click',()=>{ goTo(4,'fwd'); launchConfetti(); });
+
+/* initial bar render with stagger */
+setTimeout(()=>renderHours(6, true), 250);
+
+/* ===== STEP 4: recap ===== */
+function renderRecap(){
+  const examIcoHost = document.getElementById('recapExamIco');
+  examIcoHost.innerHTML = state.exam==='JEE'
+    ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>'
+    : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0EA5A8" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 5 4-9"/></svg>';
+  document.getElementById('recapExamVal').textContent = state.exam==='JEE' ? 'JEE — Engineering' : 'NEET — Medical';
+  let dateStr='—';
+  if(state.date){
+    const d=new Date(state.date+'T00:00:00');
+    dateStr = d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  }
+  document.getElementById('recapDateVal').textContent = dateStr;
+  const hh=Math.floor(state.hours), mm=Math.round((state.hours-hh)*60);
+  document.getElementById('recapHoursVal').textContent = `${state.hours.toFixed(1)} hrs/day (${hh}h${mm>0?' '+mm+'m':''})`;
+  [...document.querySelectorAll('.recap-row')].forEach((row,i)=>{
+    row.classList.remove('show');
+    setTimeout(()=>row.classList.add('show'), reduced?0:200+i*140);
+  });
+}
+document.querySelectorAll('.recap-edit').forEach(e=>{
+  e.addEventListener('click',()=>goTo(+e.dataset.goto,'back'));
+});
+
+/* back button + skip */
+backBtn.addEventListener('click',()=>{ if(current>1) goTo(current-1,'back'); });
+document.getElementById('skipBtn').addEventListener('click',()=>{
+  /* Sensible defaults so a skipped onboarding still leaves the student
+     with a usable plan instead of a blank dashboard. */
+  const fallbackDate = fmt(new Date(today.getFullYear(), today.getMonth()+9, today.getDate()));
+  PROFILE.set({
+    exam: state.exam || 'NEET',
+    examYear: new Date(state.date || fallbackDate).getFullYear(),
+    examDate: state.date || fallbackDate,
+    dailyHours: state.hours || 6,
+    onboarded: true
+  });
+  window.location.href = 'dashboard.html';
+});
+document.getElementById('finishBtn').addEventListener('click',()=>{
+  PROFILE.set({
+    exam: state.exam || 'NEET',
+    examYear: state.date ? new Date(state.date).getFullYear() : (today.getFullYear()+1),
+    examDate: state.date,
+    dailyHours: state.hours,
+    onboarded: true
+  });
+  window.location.href = 'dashboard.html';
+});
+
+/* confetti */
+function launchConfetti(){
+  if(reduced) return;
+  const c=document.getElementById('confetti'), ctx=c.getContext('2d');
+  c.width=innerWidth; c.height=innerHeight;
+  const colors=['#4F46E5','#FB6514','#15A24A','#F2A60C','#0EA5A8'];
+  let parts=Array.from({length:90},()=>({
+    x:innerWidth/2+(Math.random()-.5)*200, y:innerHeight*0.32,
+    vx:(Math.random()-.5)*9, vy:Math.random()*-9-3,
+    g:0.28+Math.random()*0.1, size:4+Math.random()*4, rot:Math.random()*360, vr:(Math.random()-.5)*14,
+    color:colors[Math.floor(Math.random()*colors.length)], life:1
+  }));
+  let frame=0;
+  function tick(){
+    frame++;
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.rot+=p.vr; p.life-=0.008;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180); ctx.globalAlpha=Math.max(p.life,0);
+      ctx.fillStyle=p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6); ctx.restore();
+    });
+    parts = parts.filter(p=>p.life>0 && p.y<innerHeight+40);
+    if(frame<200 && parts.length) requestAnimationFrame(tick); else ctx.clearRect(0,0,c.width,c.height);
+  }
+  tick();
+}
+
+updateStepper();
+</script>
+</body>
+</html>

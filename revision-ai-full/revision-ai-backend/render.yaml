@@ -1,0 +1,52 @@
+# Render Blueprint — deploy this backend with one click.
+# https://dashboard.render.com/blueprints → "New Blueprint Instance" → point
+# at this repo/folder → Render reads this file and provisions everything
+# below automatically. No manual service configuration needed.
+#
+# ⚠️  The web service's free plan has an EPHEMERAL filesystem — every
+# deploy/restart wipes data/db.json (the default storage). Fix: also create
+# a free Postgres instance (Render dashboard -> New -> PostgreSQL -> Free),
+# then set DATABASE_URL below to its connection string. src/db.js switches
+# to Postgres automatically — no code change. Fine to skip for a first
+# "does this even boot publicly" smoke test; do it before real signups.
+#
+# Set these in the Render dashboard (Environment tab) — marked sync:false
+# below so Render prompts for them instead of committing secrets to the repo:
+#   JWT_SECRET            -> generate with: openssl rand -hex 32
+#   FRONTEND_ORIGIN       -> your actual frontend URL (not '*') once deployed
+#   RAZORPAY_KEY_ID       -> from dashboard.razorpay.com/app/keys (test mode for now)
+#   RAZORPAY_KEY_SECRET   -> same place
+#   DATABASE_URL          -> from the free Postgres instance above (optional but recommended)
+#   GOOGLE_CLIENT_ID      -> from console.cloud.google.com/apis/credentials (not a secret, but
+#                            still set via dashboard so the JavaScript origin allowlist matches
+#                            this service's actual URL)
+#
+# Then point the frontend at this service's URL:
+#   <script>window.REVISIONAI_API_BASE = "https://<your-service>.onrender.com/api";</script>
+#   <script src="profile-store.js"></script>
+
+services:
+  - type: web
+    name: revision-ai-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PORT
+        value: 4000
+      - key: JWT_SECRET
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false

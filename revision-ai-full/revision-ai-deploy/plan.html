@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revision AI — Plan</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#4F46E5" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFFFFF; --bg-soft:#F6F7FB; --bg-indigo:#F1F2FE;
+  --ink:#15172B; --ink-2:#33374F; --muted:#5C6178; --faint:#8B90A6;
+  --line:#E8EAF2; --line-2:#DDE0EC;
+  --indigo:#4F46E5; --indigo-deep:#3A32B8; --indigo-soft:#ECEEFF;
+  --orange:#FB6514; --orange-deep:#E2540B; --orange-soft:#FFF0E6;
+  --green:#15A24A; --green-deep:#0E7A36; --green-soft:#E6F7EC;
+  --red:#E5484D; --red-deep:#B02528; --red-soft:#FDEDED;
+  --amber:#F2A60C; --amber-soft:#FEF3DD;
+  --teal:#0EA5A8; --teal-soft:#E3F6F6;
+  --ease:cubic-bezier(.22,.7,.25,1);
+  --sh-sm:0 1px 2px rgba(21,23,43,.05),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh:0 10px 26px -10px rgba(21,23,43,.13),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh-cta:0 8px 18px -6px rgba(251,101,20,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EEF0F8;color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
+button{font-family:inherit}
+.mono{font-family:'JetBrains Mono',monospace}
+.bg-blob{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.5}
+.bg-blob.b1{width:420px;height:420px;background:rgba(99,91,255,.16);top:-140px;left:-120px}
+.bg-blob.b2{width:380px;height:380px;background:rgba(251,101,20,.10);bottom:-120px;right:-120px}
+
+.frame{position:relative;z-index:1;max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg-soft);
+  box-shadow:0 0 0 1px var(--line),0 30px 70px -30px rgba(21,23,43,.35);overflow-x:hidden;padding-bottom:104px}
+@media (min-width:431px){ body{display:flex;justify-content:center;padding:28px 0} .frame{min-height:860px;border-radius:34px} }
+
+.app-header{padding:22px 20px 14px;background:var(--bg)}
+.app-header .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);display:flex;align-items:center;gap:7px}
+.app-header .eyebrow .pp{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.app-header h1{font-size:23px;margin-top:3px}
+.app-header p{color:var(--muted);font-size:13.5px;margin-top:4px}
+
+.content{padding:14px 16px 0;display:flex;flex-direction:column;gap:16px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh-sm)}
+.card-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title h2{font-size:15.5px}
+.card-title .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+
+/* overview grid */
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ov-tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--sh-sm);position:relative;overflow:hidden}
+.ov-tile .ov-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:10px}
+.ov-tile .ov-val{font-family:'Plus Jakarta Sans';font-weight:800;font-size:19px;line-height:1.1}
+.ov-tile .ov-lab{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px}
+.ov-mini-bar{height:5px;border-radius:4px;background:#E4E7F1;margin-top:10px;overflow:hidden}
+.ov-mini-bar i{display:block;height:100%;border-radius:4px;width:0%;transition:width 1.2s var(--ease)}
+
+/* subject progress */
+.subj-row{margin-bottom:16px}
+.subj-row:last-child{margin-bottom:0}
+.more-toggle{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--indigo);cursor:pointer;padding:8px}
+.subj-row .sr-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.subj-row .sr-name{font-size:13.5px;font-weight:700;flex:1}
+.subj-row .sr-val{font-family:'Plus Jakarta Sans';font-weight:800;font-size:14px}
+.sr-bar{height:9px;border-radius:6px;background:#E4E7F1;overflow:hidden}
+.sr-bar i{display:block;height:100%;border-radius:6px;width:0%;transition:width 1.3s var(--ease)}
+
+/* day group list */
+.day-group{margin-bottom:18px}
+.day-group:last-child{margin-bottom:0}
+.day-group .dg-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.day-group .dg-dot{width:9px;height:9px;border-radius:50%;background:var(--indigo);flex:none}
+.day-group .dg-label{font-size:13px;font-weight:800;color:var(--indigo-deep);text-transform:uppercase;letter-spacing:.04em}
+.day-group .dg-line{flex:1;height:1px;background:var(--line)}
+.dg-list{display:flex;flex-direction:column;gap:8px;padding-left:4px}
+.dg-row{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;background:var(--bg-soft)}
+.dg-row .et-name{font-size:13.5px;font-weight:700;color:var(--ink);flex:1}
+.dg-tag{font-size:10.5px;font-weight:700;color:var(--indigo);background:var(--indigo-soft);padding:4px 9px;border-radius:7px;flex:none}
+
+/* subject tag */
+.subj-tag{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center}
+
+/* expandable / missed */
+.exp-head{display:flex;align-items:center;gap:13px;cursor:pointer}
+.exp-ic{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center}
+.exp-meta{flex:1;min-width:0}
+.exp-num{font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;line-height:1.1}
+.exp-lab{font-size:12px;color:var(--muted);font-weight:600;margin-top:1px}
+.exp-list{display:flex;flex-direction:column;gap:8px;padding-top:14px}
+.exp-row{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:12px;background:var(--bg-soft)}
+.exp-row .subj-tag{width:26px;height:26px;border-radius:8px}
+.exp-row .et-name{font-size:13px;font-weight:700;color:var(--ink);flex:1}
+.exp-row .et-when{font-size:11px;color:var(--faint);font-weight:600}
+
+.missed-card{background:var(--amber-soft);border:1px solid rgba(242,166,12,.3);transition:background .6s,border-color .6s;position:relative}
+.missed-card.recovered{background:var(--green-soft);border-color:rgba(21,162,74,.25)}
+.missed-card .exp-ic{background:var(--amber);color:#fff;transition:background .5s}
+.missed-card.recovered .exp-ic{background:var(--green)}
+.missed-card .exp-num{color:#8A5D05;transition:color .5s}
+.missed-card.recovered .exp-num{color:var(--green-deep)}
+.recov-tag{font-size:10px;font-weight:800;color:#8A5D05;background:rgba(242,166,12,.18);padding:3px 8px;border-radius:6px;flex:none}
+.auto-note{display:flex;align-items:center;gap:10px;justify-content:center;color:#8A5D05;font-weight:600;font-size:12.5px;
+  padding:11px;margin-top:12px;background:#fff;border-radius:12px;text-align:center}
+
+/* bottom nav */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center}
+.bn-inner{width:100%;max-width:430px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+  display:flex;padding:9px 6px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px rgba(21,23,43,.25)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border:none;background:none;cursor:pointer;color:var(--faint);
+  position:relative;transition:color .25s;text-decoration:none}
+.nav-btn .nb-ic{width:23px;height:23px;display:grid;place-items:center;transition:transform .25s var(--ease)}
+.nav-btn.active{color:var(--indigo)}
+.nav-btn.active .nb-ic{transform:translateY(-2px)}
+.nav-btn span{font-size:11px;font-weight:700}
+.nav-indicator{position:absolute;top:-9px;left:50%;width:26px;height:3px;border-radius:3px;background:var(--indigo);transform:translateX(-50%) scaleX(0);transition:transform .3s var(--ease)}
+.nav-btn.active .nav-indicator{transform:translateX(-50%) scaleX(1)}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;font-weight:600;
+  padding:11px 18px;border-radius:100px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);opacity:0;transition:.35s var(--ease);z-index:80;white-space:nowrap;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-page="plan">
+<div class="bg-blob b1"></div><div class="bg-blob b2"></div>
+
+<div class="frame">
+  <div class="app-header">
+    <span class="eyebrow"><span class="pp"></span> Study Plan</span>
+    <h1>Your complete roadmap</h1>
+    <p>Generated and kept up to date by Revision AI</p>
+  </div>
+
+  <div class="content">
+
+    <!-- OVERVIEW -->
+    <div class="ov-grid reveal">
+      <div class="ov-tile">
+        <div class="ov-ic" style="background:var(--indigo-soft)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.1"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div class="ov-val" id="examTile">NEET 2027</div>
+        <div class="ov-lab">Exam</div>
+      </div>
+      <div class="ov-tile">
+        <div class="ov-ic" style="background:var(--orange-soft)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E2540B" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div class="ov-val"><span id="daysLeft">0</span></div>
+        <div class="ov-lab" id="daysLeftLab">Days left</div>
+      </div>
+      <div class="ov-tile" id="syllTile" style="cursor:pointer">
+        <div class="ov-ic" style="background:var(--teal-soft)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0EA5A8" stroke-width="2.1"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
+        <div class="ov-val"><span id="syllVal">0</span>%</div>
+        <div class="ov-lab">Syllabus completion</div>
+        <div class="ov-mini-bar"><i id="syllBar" style="background:linear-gradient(90deg,#0EA5A8,#15A24A)"></i></div>
+      </div>
+      <div class="ov-tile">
+        <div class="ov-ic" style="background:var(--indigo-soft)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div class="ov-val"><span id="readyVal">0</span>/100</div>
+        <div class="ov-lab">Exam readiness</div>
+        <div class="ov-mini-bar"><i id="readyBar" style="background:linear-gradient(90deg,#4F46E5,#FB6514)"></i></div>
+      </div>
+    </div>
+
+    <!-- SUBJECT PROGRESS -->
+    <div class="card reveal" data-d="1">
+      <div class="card-title"><h2>Subject Progress</h2>
+        <div class="ic" style="background:var(--indigo-soft)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      </div>
+      <div id="subjectProgress"></div>
+      <div class="more-toggle" onclick="window.location.href='syllabus.html'" style="margin-top:14px">
+        <span>View full syllabus</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" style="transform:rotate(-90deg)"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+
+    <!-- UPCOMING TASKS -->
+    <div class="card reveal" data-d="2">
+      <div class="card-title"><h2>Upcoming Tasks</h2>
+        <div class="ic" style="background:var(--teal-soft)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0EA5A8" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      </div>
+      <div id="upcomingTasks"></div>
+    </div>
+
+    <!-- AUTO-RECOVERED TOPICS (transparency log — recovery already happened) -->
+    <div class="card missed-card reveal" data-d="3" id="missedCard">
+      <div class="exp-head">
+        <div class="exp-ic" id="missedIc"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
+        <div class="exp-meta"><div class="exp-num" id="missedTitle">Pending Recovery</div><div class="exp-lab" id="missedLab">3 topics missed from your plan</div></div>
+      </div>
+      <div class="exp-list" id="missedList" style="margin-top:14px"></div>
+      <div class="auto-note" id="autoNote">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A5D05" stroke-width="2.6"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        Already rescheduled automatically — nothing for you to do
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <div class="bn-inner">
+    <a class="nav-btn" data-nav="dashboard" href="dashboard.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
+      <span>Dashboard</span></a>
+    <a class="nav-btn" data-nav="plan" href="plan.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <span>Plan</span></a>
+    <a class="nav-btn" data-nav="revision" href="revision.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.5 15"/></svg></span>
+      <span>Revision</span></a>
+    <a class="nav-btn" data-nav="profile" href="profile.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>
+      <span>Profile</span></a>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="profile-store.js"></script>
+<script src="progress-sync.js"></script>
+<script src="engine.js"></script>
+<script src="syllabus.js"></script>
+<script>
+if(window.PROFILE) PROFILE.requireAuth();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* active nav */
+document.querySelectorAll('.nav-btn').forEach(function(btn){
+  if(btn.dataset.nav === document.body.dataset.page) btn.classList.add('active');
+});
+
+/* reveal stagger */
+const revs=[...document.querySelectorAll('.reveal')];
+revs.forEach(function(r,i){ if(reduced){ r.classList.add('in'); } else { setTimeout(function(){r.classList.add('in');}, 80+i*90); } });
+
+/* toast */
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');}, 2200);
+}
+function escapeHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function computeReadiness(syllPct){
+  var adh = (window.SRE && SRE.getAdherencePct) ? SRE.getAdherencePct() : null;
+  if(adh == null) return Math.round(syllPct);
+  return Math.round(0.65 * syllPct + 0.35 * adh);
+}
+
+/* subject tag helper */
+const SUBJ = {
+  Physics:{bg:'#ECEEFF',fg:'#4F46E5',icon:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'},
+  Chemistry:{bg:'#FFF0E6',fg:'#E2540B',icon:'<path d="M9 3h6M10 3v6.5L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9.5V3"/>'},
+  Biology:{bg:'#E6F7EC',fg:'#0E7A36',icon:'<path d="M12 21c-4-2-8-6-8-11a8 8 0 0 1 16 0c0 5-4 9-8 11Z"/><path d="M12 21V9"/>'},
+  Mathematics:{bg:'#E3F6F6',fg:'#0EA5A8',icon:'<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>'}
+};
+
+function subjTag(subject, size){
+  size = size||30;
+  const s = SUBJ[subject]||SUBJ.Physics;
+  return '<div class="subj-tag" style="width:'+size+'px;height:'+size+'px;background:'+s.bg+'"><svg width="'+(size*0.52)+'" height="'+(size*0.52)+'" viewBox="0 0 24 24" fill="none" stroke="'+s.fg+'" stroke-width="2.1">'+s.icon+'</svg></div>';
+}
+
+
+/* overview counters */
+function animateCount(el,target,dur){
+  dur = dur||1200;
+  if(reduced){ el.textContent=target; return; }
+  const s=performance.now();
+  (function t(now){ const p=Math.min((now-s)/dur,1), e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(target*e); if(p<1) requestAnimationFrame(t); })(s);
+}
+setTimeout(function(){
+  const p = PROFILE.get();
+  const EXAM = p.exam === 'JEE' ? 'JEE' : 'NEET';
+  document.getElementById('examTile').textContent = p.exam+' '+p.examYear;
+  const days = PROFILE.daysLeft();
+  animateCount(document.getElementById('daysLeft'), days==null ? 0 : days, 1300);
+  if(days==null){ document.getElementById('daysLeftLab').textContent = 'Set exam date in Profile'; }
+  /* Real syllabus coverage, computed from the actual JEE/NEET syllabus data
+     (Milestone 2) — no longer a hardcoded placeholder. */
+  const overall = SYLLABUS.getOverallStats(EXAM);
+  animateCount(document.getElementById('syllVal'), overall.pct, 1300);
+  document.getElementById('syllBar').style.width = overall.pct+'%';
+  const ready = computeReadiness(overall.pct);
+  animateCount(document.getElementById('readyVal'), ready, 1300);
+  document.getElementById('readyBar').style.width = ready+'%';
+}, 250);
+document.getElementById('syllTile').addEventListener('click', function(){ window.location.href='syllabus.html'; });
+
+/* subject progress bars — real data from the JEE/NEET syllabus (Milestone 2) */
+const EXAM2 = PROFILE.get().exam === 'JEE' ? 'JEE' : 'NEET';
+const subjectData = SYLLABUS.getOverallStats(EXAM2).bySubject.map(function(s){ return {name:s.subject, pct:s.pct}; });
+document.getElementById('subjectProgress').innerHTML = subjectData.map(function(s){
+  const c = SUBJ[s.name].fg;
+  return '<div class="subj-row"><div class="sr-top">'+subjTag(s.name,28)+
+    '<span class="sr-name">'+s.name+'</span><span class="sr-val" style="color:'+c+'">'+s.pct+'%</span></div>'+
+    '<div class="sr-bar"><i data-w="'+s.pct+'" style="background:'+c+'"></i></div></div>';
+}).join('');
+setTimeout(function(){
+  document.querySelectorAll('.sr-bar i').forEach(function(b){ b.style.width=b.dataset.w+'%'; });
+}, 400);
+
+/* upcoming tasks grouped by day — real data from the Spaced Repetition
+   Engine (was a hardcoded, exam-agnostic placeholder list). */
+const upcoming = (window.SRE ? SRE.getUpcomingGrouped(21, 4) : []);
+document.getElementById('upcomingTasks').innerHTML = upcoming.length ? upcoming.map(function(g){
+  return '<div class="day-group"><div class="dg-head"><span class="dg-dot"></span><span class="dg-label">'+g.label+'</span><span class="dg-line"></span></div>'+
+    '<div class="dg-list">'+g.topics.map(function(t){
+      return '<div class="dg-row">'+subjTag(t.subject,28)+'<span class="et-name">'+escapeHtml(t.name)+'</span><span class="dg-tag">Scheduled</span></div>';
+    }).join('')+'</div></div>';
+}).join('') : '<div style="text-align:center;color:var(--faint);font-weight:600;font-size:13px;padding:8px">Nothing scheduled yet — mark topics covered in the Syllabus to build your revision timeline.</div>';
+
+/* auto-recovered topics (powered by the Spaced Repetition Engine)
+   Recovery now happens automatically in the background — this card is a
+   transparency log, not an action queue. */
+function renderMissed(){
+  const recovered = SRE.getMissedTopicsGrouped(2);
+  const card = document.getElementById('missedCard');
+  if(recovered.length===0){
+    card.classList.add('recovered');
+    document.getElementById('missedIc').innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+    document.getElementById('missedTitle').textContent = 'All caught up!';
+    document.getElementById('missedLab').textContent = 'No topics pending recovery';
+    document.getElementById('missedList').innerHTML='';
+    document.getElementById('autoNote').style.display='none';
+  } else {
+    card.classList.remove('recovered');
+    document.getElementById('missedIc').innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
+    document.getElementById('missedTitle').textContent = recovered.length+' Topic'+(recovered.length!==1?'s':'')+' Auto-Recovered';
+    document.getElementById('missedLab').textContent = 'Missed and automatically rescheduled — no action needed';
+    document.getElementById('missedList').innerHTML = recovered.map(function(m){
+      return '<div class="exp-row">'+subjTag(m.subject,26)+
+        '<span class="et-name">'+escapeHtml(m.name)+'</span><span class="recov-tag">Rescheduled</span></div>';
+    }).join('');
+    document.getElementById('autoNote').style.display='';
+  }
+}
+renderMissed();
+</script>
+</body>
+</html>

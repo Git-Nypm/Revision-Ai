@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revision AI — Never restart your preparation again</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta name="description" content="Miss a study day and Revision AI automatically recovers your topics, protects your revision cycle, and raises your Exam Readiness Score. Built for JEE & NEET." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#F6F7FB;
+  --bg-indigo:#F1F2FE;
+  --ink:#15172B;
+  --ink-2:#33374F;
+  --muted:#5C6178;
+  --faint:#8B90A6;
+  --line:#E8EAF2;
+  --line-2:#DDE0EC;
+  --indigo:#4F46E5;
+  --indigo-deep:#3A32B8;
+  --indigo-soft:#ECEEFF;
+  --orange:#FB6514;
+  --orange-deep:#E2540B;
+  --orange-soft:#FFF0E6;
+  --green:#15A24A;
+  --green-soft:#E6F7EC;
+  --red:#E5484D;
+  --red-soft:#FDEDED;
+  --amber:#F2A60C;
+  --maxw:1140px;
+  --ease:cubic-bezier(.22,.7,.25,1);
+  --sh-sm:0 1px 2px rgba(21,23,43,.05),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh:0 6px 20px -6px rgba(21,23,43,.12),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh-lg:0 30px 60px -22px rgba(79,70,229,.28),0 8px 20px -10px rgba(21,23,43,.1);
+  --sh-cta:0 10px 22px -8px rgba(251,101,20,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;line-height:1.08;font-weight:800;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+::selection{background:var(--indigo);color:#fff}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative}
+.section{position:relative;padding:104px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);display:inline-flex;align-items:center;gap:9px}
+.eyebrow .pp{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.section-head{max-width:660px;margin-bottom:52px}
+.section-head.center{margin-inline:auto;text-align:center}
+.section-head.center .eyebrow{justify-content:center}
+.section-head h2{font-size:clamp(30px,4.4vw,46px);margin:16px 0 0}
+.section-head p{color:var(--muted);font-size:18px;margin-top:16px;max-width:560px}
+.section-head.center p{margin-inline:auto}
+.text-ind{color:var(--indigo)}
+.hl{position:relative;white-space:nowrap;z-index:0}
+.hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.06em;height:.36em;background:var(--orange-soft);z-index:-1;border-radius:4px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.07s}.reveal[data-d="2"]{transition-delay:.14s}
+.reveal[data-d="3"]{transition-delay:.21s}.reveal[data-d="4"]{transition-delay:.28s}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:16px;padding:15px 26px;border-radius:12px;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease),box-shadow .25s,background .2s}
+.btn-cta{color:#fff;background:linear-gradient(180deg,#FF7A33,#FB6514);box-shadow:var(--sh-cta)}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 16px 30px -8px rgba(251,101,20,.6)}
+.btn-ghost{color:var(--ink);background:#fff;border-color:var(--line-2);box-shadow:var(--sh-sm)}
+.btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
+.btn .play{width:9px;height:11px;border-style:solid;border-width:5.5px 0 5.5px 9px;border-color:transparent transparent transparent currentColor}
+.btn-lg{padding:17px 30px;font-size:17px}
+
+/* nav */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:box-shadow .3s,background .3s;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+header.nav.scrolled{box-shadow:var(--sh-sm);border-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:19px}
+.brand .glyph{width:34px;height:34px;border-radius:10px;position:relative;flex:none;background:linear-gradient(135deg,var(--indigo),#6D62FF);box-shadow:0 4px 12px -3px rgba(79,70,229,.5)}
+.brand .glyph::after{content:"";position:absolute;left:13px;top:9px;width:5px;height:11px;border:solid #fff;border-width:0 2.6px 2.6px 0;transform:rotate(42deg)}
+.brand .ai{color:var(--orange)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a.link{color:var(--ink-2);font-size:15px;font-weight:600;transition:color .2s}
+.nav-links a.link:hover{color:var(--indigo)}
+.nav .btn{padding:10px 20px;font-size:15px}
+.menu-btn{display:none;background:none;border:0;color:var(--ink);cursor:pointer}
+
+/* hero */
+.hero{padding-top:150px;padding-bottom:80px;position:relative;overflow:hidden;background:linear-gradient(180deg,#FBFBFE,#F4F5FC)}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none}
+.hero-blob.b1{width:480px;height:480px;background:rgba(99,91,255,.16);top:-120px;right:-80px}
+.hero-blob.b2{width:420px;height:420px;background:rgba(251,101,20,.1);bottom:-160px;left:-100px}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center}
+.hero-rating{display:inline-flex;align-items:center;gap:11px;padding:7px 14px 7px 8px;border-radius:100px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh-sm);font-size:13.5px;color:var(--ink-2);font-weight:600;margin-bottom:24px}
+.hero-rating .stars{color:var(--amber);letter-spacing:1px}
+.hero-rating b{color:var(--ink)}
+.hero h1{font-size:clamp(38px,5.4vw,62px);font-weight:800}
+.hero .sub{display:block;color:var(--muted);font-size:clamp(17px,2vw,21px);margin-top:22px;line-height:1.55;max-width:520px;font-weight:400}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero-feats{display:flex;flex-wrap:wrap;gap:9px 22px;margin-top:26px}
+.hero-feats span{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);font-weight:500}
+.chk{width:19px;height:19px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--green-soft)}
+.chk svg{width:11px;height:11px}
+
+/* phone */
+.phone-stage{position:relative;display:flex;justify-content:center}
+.phone-glow{position:absolute;inset:-20px;z-index:0;filter:blur(36px);border-radius:60px;background:radial-gradient(circle at 50% 35%,rgba(99,91,255,.28),transparent 65%)}
+.phone{position:relative;z-index:2;width:298px;height:606px;border-radius:42px;padding:11px;background:#1B1D2E;box-shadow:var(--sh-lg);animation:floaty 6.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.phone::before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:104px;height:24px;background:#1B1D2E;border-radius:0 0 15px 15px;z-index:5}
+.screen{width:100%;height:100%;border-radius:32px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:#F7F8FC}
+.scr-top{padding:30px 18px 12px;display:flex;align-items:center;justify-content:space-between}
+.scr-top .ttl{font-family:'Plus Jakarta Sans';font-weight:800;font-size:16px;color:var(--ink)}
+.scr-top .ex{font-size:10px;font-weight:700;color:var(--indigo);border:1px solid var(--indigo-soft);background:var(--indigo-soft);padding:4px 9px;border-radius:8px;transition:opacity .4s}
+.scr-readiness{margin:2px 16px 14px;padding:14px;border-radius:16px;display:flex;align-items:center;gap:13px;background:#fff;box-shadow:var(--sh-sm)}
+.mini-ring{width:52px;height:52px;flex:none}
+.scr-readiness .lbl{font-size:10px;color:var(--faint);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.scr-readiness .val{font-family:'Plus Jakarta Sans';font-weight:800;font-size:21px;color:var(--ink)}
+.scr-readiness .val small{color:var(--green);font-size:11px;font-weight:700}
+.scr-days{padding:0 16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.day{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:13px;position:relative;background:#fff;box-shadow:var(--sh-sm);border-left:3px solid #E2E5EF;transition:all .5s var(--ease)}
+.day .d-ico{width:24px;height:24px;border-radius:7px;flex:none;display:grid;place-items:center;font-size:10px;font-weight:800;background:#EEF0F6;color:var(--faint)}
+.day .d-day{font-size:12.5px;font-weight:700;color:var(--ink);font-family:'Plus Jakarta Sans'}
+.day .d-top{font-size:10.5px;color:var(--faint);font-weight:500}
+.day .d-meta{flex:1;min-width:0}
+.day.done{border-left-color:var(--green)}
+.day.done .d-ico{background:var(--green);color:#fff}
+.day.missed{border-left-color:var(--red);background:var(--red-soft)}
+.day.missed .d-ico{background:var(--red);color:#fff}
+.day.recovered{border-left-color:var(--green);background:var(--green-soft)}
+.day.recovered .d-ico{background:var(--green);color:#fff}
+.day .tag{position:absolute;right:11px;font-size:9px;font-weight:700;padding:3px 7px;border-radius:6px;opacity:0;transform:translateX(7px);transition:.45s var(--ease)}
+.day .tag.show{opacity:1;transform:none}
+.tag.moved{background:var(--indigo-soft);color:var(--indigo)}
+.scr-banner{margin:12px 16px 0;padding:12px 13px;border-radius:13px;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;transition:.5s var(--ease);min-height:46px;opacity:0}
+.scr-banner .b-ico{width:24px;height:24px;border-radius:7px;flex:none;display:grid;place-items:center}
+.banner-alert{background:var(--red-soft);color:#B02528}.banner-alert .b-ico{background:var(--red);color:#fff}
+.banner-ai{background:var(--indigo-soft);color:var(--indigo-deep)}.banner-ai .b-ico{background:var(--indigo);color:#fff}
+.banner-ok{background:var(--green-soft);color:#0E7A36}.banner-ok .b-ico{background:var(--green);color:#fff}
+.scr-nav{margin:13px 0 16px;display:flex;justify-content:space-around;padding:0 18px}
+.scr-nav i{width:30px;height:4px;border-radius:3px;background:#E2E5EF}.scr-nav i.on{background:var(--indigo)}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.phone-caption{position:absolute;z-index:3;bottom:-14px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--faint);font-weight:600;white-space:nowrap}
+
+/* stats band */
+.stats{background:var(--indigo);position:relative;overflow:hidden}
+.stats .wrap{padding:42px 24px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat .num{font-family:'Plus Jakarta Sans';font-weight:800;font-size:clamp(30px,4vw,42px);color:#fff;line-height:1}
+.stat .num .u{color:#C7C2FF}
+.stat .lab{color:#C7C2FF;font-size:14px;font-weight:600;margin-top:8px}
+.stat-div{position:absolute;}
+
+/* pain */
+.pain{background:var(--bg-soft)}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:8px 0 40px}
+.tl-col{text-align:center}
+.tl-dot{width:100%;aspect-ratio:1;max-width:84px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:800;font-size:22px;background:#fff;box-shadow:var(--sh-sm);transition:.5s var(--ease)}
+.tl-col.ok .tl-dot{color:var(--green);background:var(--green-soft)}
+.tl-col.bad .tl-dot{color:var(--red);background:var(--red-soft)}
+.tl-day{font-size:11px;color:var(--faint);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.tl-back{font-family:'Plus Jakarta Sans';font-size:14px;font-weight:800;margin-top:6px}
+.tl-col.bad .tl-back{color:var(--red)}.tl-col.ok .tl-back{color:var(--green)}
+.pain-graph{position:relative;height:150px;margin:8px 0 34px;border-left:1.5px solid var(--line-2);border-bottom:1.5px solid var(--line-2)}
+.pain-graph svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pain-axis{font-size:10px;font-weight:600;fill:var(--faint)}
+.moods{display:flex;gap:13px;flex-wrap:wrap}
+.mood{display:inline-flex;align-items:center;gap:10px;padding:12px 17px;border-radius:12px;font-size:14px;font-weight:600;background:#fff;box-shadow:var(--sh-sm);color:var(--ink-2)}
+.mood .e{font-size:18px}
+.pain-note{margin-top:40px;font-size:clamp(20px,2.8vw,28px);font-family:'Plus Jakarta Sans';font-weight:700;line-height:1.35;max-width:780px;color:var(--ink)}
+.pain-note b{color:var(--red)}
+
+/* solution split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{border-radius:22px;padding:30px;position:relative;background:#fff;border:1px solid var(--line)}
+.panel.trad{box-shadow:var(--sh-sm)}
+.panel.rev{border-color:rgba(21,162,74,.3);box-shadow:0 20px 40px -20px rgba(21,162,74,.25)}
+.panel-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:8px;margin-bottom:10px}
+.panel.trad .panel-tag{background:var(--red-soft);color:var(--red)}
+.panel.rev .panel-tag{background:var(--green-soft);color:var(--green)}
+.panel h3{font-size:23px;margin:8px 0 4px}
+.panel .ph-sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.panel-graph{height:124px;position:relative;margin-bottom:20px}
+.panel-graph svg{width:100%;height:100%;overflow:visible}
+.panel-steps{display:flex;flex-direction:column;gap:11px}
+.pstep{display:flex;align-items:center;gap:11px;font-size:14px;color:var(--ink-2);font-weight:500}
+.pstep .pi{width:23px;height:23px;border-radius:7px;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700}
+.panel.trad .pstep .pi{background:var(--red-soft);color:var(--red)}
+.panel.rev .pstep .pi{background:var(--green-soft);color:var(--green)}
+.panel.rev .pstep:last-child{color:var(--ink);font-weight:700}
+.split-cap{margin:36px auto 0;text-align:center;color:var(--muted);font-size:16px;max-width:680px}
+.split-cap b{color:var(--ink)}
+
+/* readiness */
+.readiness{background:var(--bg-indigo)}
+.gauge-wrap{display:grid;grid-template-columns:auto 1fr;gap:60px;align-items:center;max-width:880px;margin:48px auto 0}
+.gauge{position:relative;width:300px;height:300px;flex:none;justify-self:center}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.gauge .num{font-family:'Plus Jakarta Sans';font-weight:800;font-size:72px;line-height:1;color:var(--ink)}
+.gauge .num small{font-size:22px;color:var(--faint)}
+.gauge .glab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);margin-top:6px}
+.gauge .delta{font-size:12px;font-weight:700;color:var(--green);margin-top:6px}
+.factors{display:flex;flex-direction:column;gap:18px}
+.factor .frow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.factor .fname{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:9px;color:var(--ink-2)}
+.factor .fval{font-family:'Plus Jakarta Sans';font-size:13px;font-weight:700;color:var(--muted)}
+.factor .bar{height:9px;border-radius:6px;background:#E4E7F1;overflow:hidden}
+.factor .fill{display:block;height:100%;border-radius:6px;width:0;transition:width 1.2s var(--ease);background:linear-gradient(90deg,var(--indigo),#7C73FF)}
+.readiness .q{margin:50px auto 22px;text-align:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:clamp(20px,2.6vw,26px)}
+.readiness .center-cta{text-align:center}
+
+/* flow */
+.flow-track{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:8px}
+.fcard{border-radius:18px;padding:22px 18px;background:#fff;box-shadow:var(--sh-sm);position:relative;min-height:188px;display:flex;flex-direction:column;transition:transform .25s var(--ease),box-shadow .25s}
+.fcard:hover{transform:translateY(-5px);box-shadow:var(--sh)}
+.fcard .fn{font-family:'Plus Jakarta Sans';font-size:13px;font-weight:800;color:var(--indigo)}
+.fcard .fi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin:13px 0;background:var(--indigo-soft)}
+.fcard h4{font-size:15px;font-weight:700;margin-bottom:6px}
+.fcard p{font-size:12.5px;color:var(--muted);line-height:1.5}
+.fcard .arrow{position:absolute;right:-12px;top:50%;transform:translateY(-50%);z-index:2;color:var(--line-2)}
+.fcard:last-child .arrow{display:none}
+
+/* benefits */
+.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bcard{border-radius:18px;padding:28px;background:#fff;border:1px solid var(--line);transition:transform .2s var(--ease),box-shadow .25s,border-color .25s}
+.bcard:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:var(--indigo-soft)}
+.bcard .bi{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;background:var(--indigo-soft)}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+@media (max-width:980px){ .pricing-grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:620px){ .pricing-grid{grid-template-columns:1fr} }
+.price-card{position:relative;border-radius:18px;padding:26px 24px;background:var(--bg-soft);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s var(--ease),box-shadow .25s}
+.price-card:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.price-card.dark{background:var(--ink);border-color:var(--ink)}
+.price-card .pc-name{font-family:'Plus Jakarta Sans';font-weight:800;font-size:16px;margin-bottom:14px}
+.price-card.dark .pc-name{color:#fff}
+.price-card .pc-amt{font-family:'Plus Jakarta Sans';font-weight:800;font-size:30px;margin-bottom:18px}
+.price-card.dark .pc-amt{color:#fff}
+.price-card .pc-amt small{font-size:13px;font-weight:600;color:var(--muted)}
+.price-card.dark .pc-amt small{color:rgba(255,255,255,.6)}
+.price-card .pc-feats{list-style:none;margin:0 0 22px;padding:0;flex:1;display:flex;flex-direction:column;gap:10px}
+.price-card .pc-feats li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);line-height:1.4}
+.price-card.dark .pc-feats li{color:rgba(255,255,255,.88)}
+.price-card .pc-feats svg{flex:none;margin-top:2px}
+.price-card .pc-cta{display:inline-flex;align-items:center;gap:6px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:14px;color:var(--indigo);text-decoration:none}
+.price-card.dark .pc-cta{color:#fff}
+.price-card .pc-best{position:absolute;top:-11px;right:20px;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:5px 11px;border-radius:100px;box-shadow:0 6px 14px -4px rgba(21,162,74,.5)}
+.pricing-note{text-align:center;color:var(--muted);font-size:14px;margin-top:24px}
+.bcard h3{font-size:18px;margin-bottom:9px}
+.bcard p{color:var(--muted);font-size:14.5px}
+
+/* testimonials */
+.testi{background:var(--bg-soft)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tcard{border-radius:18px;padding:26px;background:#fff;box-shadow:var(--sh-sm);display:flex;flex-direction:column}
+.tcard .stars{color:var(--amber);font-size:14px;letter-spacing:2px;margin-bottom:14px}
+.tcard p{color:var(--ink-2);font-size:15px;line-height:1.6;flex:1}
+.tcard .who{display:flex;align-items:center;gap:11px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.tcard .av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-family:'Plus Jakarta Sans';font-weight:800;font-size:15px}
+.tcard .nm{font-family:'Plus Jakarta Sans';font-weight:700;font-size:14.5px}
+.tcard .role{font-size:12.5px;color:var(--faint);font-weight:500}
+
+/* before/after */
+.ba-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:stretch}
+.ba-col{border-radius:22px;padding:34px;background:#fff;border:1px solid var(--line)}
+.ba-col.after{border-color:rgba(21,162,74,.3);box-shadow:0 20px 44px -20px rgba(21,162,74,.25)}
+.ba-col h3{font-size:20px;margin-bottom:4px}
+.ba-col .who{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+.ba-col.before .who{color:var(--red)}.ba-col.after .who{color:var(--green)}
+.ba-li{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.ba-li:first-of-type{border-top:0}
+.ba-ic{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;font-weight:700}
+.ba-col.before .ba-ic{background:var(--red-soft);color:var(--red)}
+.ba-col.after .ba-ic{background:var(--green-soft);color:var(--green)}
+.ba-arrow{display:grid;place-items:center}
+.ba-arrow .pp{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--indigo);color:#fff;box-shadow:0 10px 22px -8px rgba(79,70,229,.5)}
+
+/* faq */
+.faq-list{max-width:820px;margin:0 auto}
+.faq-item{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:#fff;transition:box-shadow .25s,border-color .25s}
+.faq-item.open{box-shadow:var(--sh);border-color:var(--indigo-soft)}
+.faq-q{width:100%;background:none;border:0;color:var(--ink);cursor:pointer;text-align:left;font-family:'Plus Jakarta Sans';font-weight:700;font-size:clamp(16px,2vw,18px);padding:22px 56px 22px 24px;position:relative;display:flex;align-items:center;gap:13px}
+.faq-q .qn{font-size:13px;font-weight:800;color:var(--indigo);flex:none}
+.faq-q .ic{position:absolute;right:22px;top:50%;width:22px;height:22px;transform:translateY(-50%);transition:transform .35s var(--ease)}
+.faq-q .ic::before,.faq-q .ic::after{content:"";position:absolute;background:var(--indigo);border-radius:2px}
+.faq-q .ic::before{top:10px;left:2px;width:18px;height:2px}
+.faq-q .ic::after{left:10px;top:2px;width:2px;height:18px;transition:transform .35s var(--ease)}
+.faq-item.open .ic::after{transform:scaleY(0)}
+.faq-a{overflow:hidden;max-height:0;transition:max-height .4s var(--ease)}
+.faq-a-inner{padding:0 24px 24px 50px;color:var(--muted);font-size:15.5px}
+
+/* final */
+.final{padding:0 0 104px}
+.final-card{position:relative;overflow:hidden;border-radius:30px;padding:72px 40px;text-align:center;background:linear-gradient(135deg,var(--indigo-deep),var(--indigo) 60%,#6D62FF)}
+.final-card .fb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+.final-card .fb1{width:360px;height:360px;background:rgba(251,101,20,.3);top:-120px;left:-60px}
+.final-card .fb2{width:380px;height:380px;background:rgba(255,255,255,.14);bottom:-160px;right:-60px}
+.final-card>*{position:relative;z-index:2}
+.final-card h2{color:#fff;font-size:clamp(30px,4.6vw,50px);max-width:760px;margin:0 auto}
+.final-card p{color:#D7D4FF;font-size:18px;max-width:540px;margin:20px auto 32px}
+.final-card .hero-cta{justify-content:center}
+.final-card .sub2{margin-top:22px;font-size:13.5px;color:#C7C2FF;font-weight:600;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.final-card .sub2 span{display:inline-flex;align-items:center;gap:7px}
+
+footer{border-top:1px solid var(--line);padding:44px 0 40px;background:var(--bg)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot .flinks{display:flex;gap:24px}
+.foot .flinks a{color:var(--muted);font-size:14px;font-weight:500}.foot .flinks a:hover{color:var(--indigo)}
+.foot .fmeta{color:var(--faint);font-size:13px}
+
+.mobile-cta{position:fixed;left:0;right:0;bottom:0;z-index:110;display:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.mobile-cta .btn{width:100%}
+
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;gap:46px}.phone-stage{order:-1}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  .flow-track{grid-template-columns:repeat(3,1fr)}.fcard .arrow{display:none}
+  .benefit-grid,.testi-grid{grid-template-columns:repeat(2,1fr)}
+  .gauge-wrap{grid-template-columns:1fr;gap:42px;text-align:center}.factors{text-align:left}
+}
+@media (max-width:760px){
+  .section{padding:74px 0}.nav-links{display:none}.menu-btn{display:block}
+  .split{grid-template-columns:1fr}.ba-grid{grid-template-columns:1fr}.ba-arrow{transform:rotate(90deg)}
+  .benefit-grid,.testi-grid{grid-template-columns:1fr}.flow-track{grid-template-columns:1fr 1fr}
+  .mobile-cta{display:block}body{padding-bottom:78px}.hero{padding-top:120px}.hero-cta .btn{flex:1}
+  .gauge{width:240px;height:240px}.gauge .num{font-size:58px}
+}
+@media (max-width:430px){.flow-track{grid-template-columns:1fr}.wrap{padding:0 18px}.final-card{padding:56px 24px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="glyph"></span> Revision<span class="ai">AI</span></a>
+    <nav class="nav-links">
+      <a class="link" href="#how">How it works</a>
+      <a class="link" href="#score">Readiness Score</a>
+      <a class="link" href="#benefits">Features</a>
+      <a class="link" href="#pricing">Pricing</a>
+      <a class="link" href="#faq">FAQ</a>
+      <a class="btn btn-cta" href="auth.html">Check my score — free</a>
+    </nav>
+    <button class="menu-btn" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-blob b1"></div><div class="hero-blob b2"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="hero-rating"><span class="stars">★★★★★</span> <b>4.8/5</b> from early-access aspirants</span>
+        <h1>Never restart your<br>preparation again.</h1>
+        <span class="sub">Miss a study day? Revision AI automatically recovers your missed topics, protects your revision cycle, and raises your <b style="color:var(--ink)">Exam Readiness Score</b> — built for JEE &amp; NEET.</span>
+        <div class="hero-cta">
+          <a class="btn btn-cta btn-lg magnetic" href="auth.html">Check my Readiness Score
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="btn btn-ghost btn-lg" href="#how"><span class="play"></span> Watch 30s demo</a>
+        </div>
+        <div class="hero-feats">
+          <span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg></span> Free to start</span>
+          <span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg></span> No credit card</span>
+          <span><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg></span> Set up in 2 minutes</span>
+        </div>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone-glow"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="scr-top"><span class="ttl">Today's plan</span><span class="ex" id="scrExam">NEET 2026</span></div>
+            <div class="scr-readiness">
+              <svg class="mini-ring" viewBox="0 0 52 52">
+                <circle cx="26" cy="26" r="22" fill="none" stroke="#E4E7F1" stroke-width="5"/>
+                <circle id="miniRing" cx="26" cy="26" r="22" fill="none" stroke="#15A24A" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="60" transform="rotate(-90 26 26)"/>
+              </svg>
+              <div><div class="lbl">Readiness</div><div class="val" id="miniScore">72<small> /100</small></div></div>
+            </div>
+            <div class="scr-days" id="scrDays">
+              <div class="day" data-i="0"><div class="d-ico">M</div><div class="d-meta"><div class="d-day">Mon · Organic Chem</div><div class="d-top">Aldehydes &amp; Ketones</div></div><span class="tag"></span></div>
+              <div class="day" data-i="1"><div class="d-ico">T</div><div class="d-meta"><div class="d-day">Tue · Physics</div><div class="d-top">Rotational Motion</div></div><span class="tag"></span></div>
+              <div class="day" data-i="2"><div class="d-ico">W</div><div class="d-meta"><div class="d-day">Wed · Botany</div><div class="d-top">Plant Physiology</div></div><span class="tag"></span></div>
+              <div class="day" data-i="3"><div class="d-ico">T</div><div class="d-meta"><div class="d-day">Thu · Recovered</div><div class="d-top">Plant Physiology</div></div><span class="tag"></span></div>
+            </div>
+            <div class="scr-banner banner-ai" id="scrBanner"><div class="b-ico" id="bannerIco"></div><span id="bannerTxt"></span></div>
+            <div class="scr-nav"><i class="on"></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="phone-caption">Live: a missed day, recovered automatically</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="num"><span data-count="12000">0</span><span class="u">+</span></div><div class="lab">Aspirants in early access</div></div>
+      <div class="stat reveal" data-d="1"><div class="num"><span data-count="92">0</span><span class="u">%</span></div><div class="lab">Stay on track after a miss</div></div>
+      <div class="stat reveal" data-d="2"><div class="num"><span data-count="3">0</span><span class="u">L+</span></div><div class="lab">Topics auto-recovered</div></div>
+      <div class="stat reveal" data-d="3"><div class="num"><span data-count="48" data-deci="1">0</span></div><div class="lab">Average app rating ★</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN -->
+<section class="section pain" id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="pp"></span> Why most aspirants fall behind</span>
+      <h2>It's never one missed day.<br>It's the <span class="hl">cascade</span> after it.</h2>
+    </div>
+    <div class="timeline reveal" data-d="1">
+      <div class="tl-col ok"><div class="tl-dot">✓</div><div class="tl-day">Day 1</div><div class="tl-back">0 backlog</div></div>
+      <div class="tl-col ok"><div class="tl-dot">✓</div><div class="tl-day">Day 2</div><div class="tl-back">0 backlog</div></div>
+      <div class="tl-col bad"><div class="tl-dot">✕</div><div class="tl-day">Day 3</div><div class="tl-back" data-count="3">+3</div></div>
+      <div class="tl-col bad"><div class="tl-dot">✕</div><div class="tl-day">Day 4</div><div class="tl-back" data-count="8">+8</div></div>
+      <div class="tl-col bad"><div class="tl-dot">✕</div><div class="tl-day">Day 5</div><div class="tl-back" data-count="32">+32</div></div>
+    </div>
+    <div class="pain-graph reveal" data-d="2">
+      <svg viewBox="0 0 600 150" preserveAspectRatio="none" id="painSvg">
+        <defs><linearGradient id="painFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(229,72,77,.18)"/><stop offset="1" stop-color="rgba(229,72,77,0)"/></linearGradient></defs>
+        <path id="painArea" d="M0,150 Z" fill="url(#painFill)"/>
+        <path id="painLine" d="M0,150" fill="none" stroke="#E5484D" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <span style="position:absolute;top:-2px;left:8px" class="pain-axis">topics pending</span>
+      <span style="position:absolute;bottom:-22px;right:0" class="pain-axis">time →</span>
+    </div>
+    <div class="moods reveal" data-d="3">
+      <span class="mood"><span class="e">😣</span> Constant anxiety</span>
+      <span class="mood"><span class="e">🔁</span> Revision skipped</span>
+      <span class="mood"><span class="e">📉</span> Mock scores drop</span>
+    </div>
+    <p class="pain-note reveal" data-d="3">Most aspirants don't fall behind because they stopped trying. They fall behind because <b>one missed day quietly becomes a missed week</b> — and nobody rebuilt the plan.</p>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head reveal" style="max-width:720px">
+      <span class="eyebrow"><span class="pp"></span> What happens when you miss a day</span>
+      <h2>Same missed day.<br>Two completely <span class="text-ind">different weeks.</span></h2>
+    </div>
+    <div class="split">
+      <div class="panel trad reveal" data-d="1">
+        <span class="panel-tag">Without recovery</span>
+        <h3>A normal timetable</h3>
+        <div class="ph-sub">The plan was fixed in advance. It can't bend.</div>
+        <div class="panel-graph"><svg viewBox="0 0 300 124" preserveAspectRatio="none">
+          <path id="tradLine" d="M0,114" fill="none" stroke="#E5484D" stroke-width="3.5" stroke-linecap="round"/>
+          <circle id="tradDot" r="5" fill="#E5484D" cx="0" cy="114"/></svg></div>
+        <div class="panel-steps">
+          <div class="pstep"><span class="pi">1</span> You miss a day</div>
+          <div class="pstep"><span class="pi">2</span> Topics just stay "pending"</div>
+          <div class="pstep"><span class="pi">↑</span> Backlog climbs every day</div>
+        </div>
+      </div>
+      <div class="panel rev reveal" data-d="2">
+        <span class="panel-tag">With Revision AI</span>
+        <h3>A plan that rebuilds itself</h3>
+        <div class="ph-sub">Missed topics get redistributed across your free slots.</div>
+        <div class="panel-graph"><svg viewBox="0 0 300 124" preserveAspectRatio="none">
+          <path id="revLine" d="M0,68" fill="none" stroke="#15A24A" stroke-width="3.5" stroke-linecap="round"/>
+          <circle id="revDot" r="5" fill="#15A24A" cx="0" cy="68"/></svg></div>
+        <div class="panel-steps">
+          <div class="pstep"><span class="pi">1</span> You miss a day</div>
+          <div class="pstep"><span class="pi">⟳</span> Recovery plan generated</div>
+          <div class="pstep"><span class="pi">✓</span> Schedule rebalanced, backlog flat</div>
+        </div>
+      </div>
+    </div>
+    <p class="split-cap reveal" data-d="2">Revision AI redistributes pending topics across the days you actually have left — so a slip on Tuesday never becomes a crisis by Friday. <b>Your revision cycle stays intact.</b></p>
+  </div>
+</section>
+
+<!-- READINESS -->
+<section class="section readiness" id="score">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow"><span class="pp"></span> The number that actually matters</span>
+      <h2>Your Exam Readiness Score™</h2>
+      <p>One honest number that tells you where you stand today — not how many hours you logged.</p>
+    </div>
+    <div class="gauge-wrap reveal" data-d="1">
+      <div class="gauge">
+        <svg width="300" height="300" viewBox="0 0 300 300">
+          <circle cx="150" cy="150" r="130" fill="none" stroke="#E4E7F1" stroke-width="16"/>
+          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#15A24A"/></linearGradient></defs>
+          <circle id="gaugeArc" cx="150" cy="150" r="130" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="816.8" stroke-dashoffset="816.8"/>
+        </svg>
+        <div class="center"><div class="num"><span id="gaugeNum">0</span><small>/100</small></div><div class="glab">Exam Readiness</div><div class="delta">▲ +14 this week</div></div>
+      </div>
+      <div class="factors">
+        <div class="factor reveal" data-d="2"><div class="frow"><span class="fname"><span style="color:var(--indigo)">●</span> Syllabus coverage</span><span class="fval">81%</span></div><div class="bar"><span class="fill" data-w="81"></span></div></div>
+        <div class="factor reveal" data-d="2"><div class="frow"><span class="fname"><span style="color:var(--green)">●</span> Revision completion</span><span class="fval">74%</span></div><div class="bar"><span class="fill" data-w="74"></span></div></div>
+        <div class="factor reveal" data-d="3"><div class="frow"><span class="fname"><span style="color:var(--amber)">●</span> Backlog cleared</span><span class="fval">68%</span></div><div class="bar"><span class="fill" data-w="68"></span></div></div>
+        <div class="factor reveal" data-d="3"><div class="frow"><span class="fname"><span style="color:var(--red)">●</span> Weak topics fixed</span><span class="fval">59%</span></div><div class="bar"><span class="fill" data-w="59"></span></div></div>
+      </div>
+    </div>
+    <p class="q reveal" data-d="2">So — how ready are you for your exam <span class="text-ind">right now?</span></p>
+    <div class="center-cta reveal" data-d="3"><a class="btn btn-cta btn-lg magnetic" href="auth.html">Calculate my score — free</a></div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow"><span class="pp"></span> See it work, start to finish</span><h2>From "I missed a day"<br>to "I'm <span class="text-ind">still on track.</span>"</h2></div>
+    <div class="flow-track">
+      <div class="fcard reveal" data-d="1"><span class="fn">01</span><div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h4>Pick your exam</h4><p>JEE or NEET, with your target date.</p><div class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="fcard reveal" data-d="1"><span class="fn">02</span><div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><h4>AI builds the plan</h4><p>A revision cycle mapped to every topic.</p><div class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="fcard reveal" data-d="2"><span class="fn">03</span><div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16"/></svg></div><h4>Life happens</h4><p>You miss a day. It's marked, not buried.</p><div class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="fcard reveal" data-d="2"><span class="fn">04</span><div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div><h4>Topics auto-adjust</h4><p>Pending work flows into open slots.</p><div class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="fcard reveal" data-d="3"><span class="fn">05</span><div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h4>Revision continues</h4><p>No restart. No guilt. No gap.</p><div class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="fcard reveal" data-d="3"><span class="fn">06</span><div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><h4>Score climbs</h4><p>Readiness goes up, week after week.</p><div class="arrow"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section" id="benefits" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow"><span class="pp"></span> What's under the hood</span><h2>Six engines working<br>so <span class="text-ind">you don't have to plan.</span></h2></div>
+    <div class="benefit-grid">
+      <div class="bcard reveal" data-d="1"><div class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4c1.5.5 2 2 2 3a3 3 0 0 1 0 6c0 1.5-1 3-3 3a3 3 0 0 1-6 0c-2 0-3-1.5-3-3a3 3 0 0 1 0-6c0-1 .5-2.5 2-3a4 4 0 0 1 4-4Z"/></svg></div><h3>Smart revision engine</h3><p>Topics resurface on a spaced schedule — right before you'd naturally forget them.</p></div>
+      <div class="bcard reveal" data-d="1"><div class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.5 15"/></svg></div><h3>Recovery engine</h3><p>Every missed topic is automatically rescheduled into the time you have left.</p></div>
+      <div class="bcard reveal" data-d="2"><div class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><h3>Readiness Score™</h3><p>One clear measure of where you stand, updated as you go. No more guessing.</p></div>
+      <div class="bcard reveal" data-d="2"><div class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8"><path d="M18.36 6.64A9 9 0 1 1 5.64 6.64"/><line x1="12" y1="2" x2="12" y2="12"/></svg></div><h3>Backlog prevention</h3><p>The system catches pile-ups early and rebalances before they snowball.</p></div>
+      <div class="bcard reveal" data-d="3"><div class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><h3>Personalised plans</h3><p>Built around your exam, your weak areas, and the days you can actually study.</p></div>
+      <div class="bcard reveal" data-d="3"><div class="bi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.8"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3>Adaptive workload</h3><p>Heavy week? Light week? Your future study load adjusts to keep things realistic.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testi">
+  <div class="wrap">
+    <div class="section-head center reveal"><span class="eyebrow"><span class="pp"></span> Loved by aspirants</span><h2>The plan finally keeps up<br>with real life.</h2></div>
+    <div class="testi-grid">
+      <div class="tcard reveal" data-d="1"><div class="stars">★★★★★</div><p>"I missed almost a week during my school exams. Earlier that would've wrecked my schedule. Revision AI just rebuilt it — I didn't lose a single topic."</p><div class="who"><span class="av" style="background:#4F46E5">A</span><div><div class="nm">Aarav S.</div><div class="role">JEE 2026 aspirant</div></div></div></div>
+      <div class="tcard reveal" data-d="2"><div class="stars">★★★★★</div><p>"The Readiness Score is the first thing that actually told me where I stand. Watching it climb every week keeps me going."</p><div class="who"><span class="av" style="background:#15A24A">P</span><div><div class="nm">Priya M.</div><div class="role">NEET 2026 aspirant</div></div></div></div>
+      <div class="tcard reveal" data-d="3"><div class="stars">★★★★★</div><p>"As a parent, I finally stopped worrying about backlog. The app quietly catches up the missed days. Worth every minute."</p><div class="who"><span class="av" style="background:#FB6514">R</span><div><div class="nm">Mr. Reddy</div><div class="role">Parent of a NEET aspirant</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE/AFTER -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow"><span class="pp"></span> Same student, eight weeks apart</span><h2>The difference a <span class="text-ind">self-healing</span> schedule makes.</h2></div>
+    <div class="ba-grid">
+      <div class="ba-col before reveal" data-d="1"><div class="who">Without Revision AI</div><h3 style="color:var(--muted)">Falling quietly behind</h3>
+        <div style="margin-top:20px">
+          <div class="ba-li"><span class="ba-ic">✕</span> 18 topics sitting pending</div>
+          <div class="ba-li"><span class="ba-ic">✕</span> Revision skipped for "later"</div>
+          <div class="ba-li"><span class="ba-ic">✕</span> No idea how ready they are</div>
+          <div class="ba-li"><span class="ba-ic">✕</span> Backlog growing every week</div>
+        </div></div>
+      <div class="ba-arrow reveal" data-d="2"><div class="pp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+      <div class="ba-col after reveal" data-d="3"><div class="who">With Revision AI</div><h3>Back in control</h3>
+        <div style="margin-top:20px">
+          <div class="ba-li"><span class="ba-ic">✓</span> Missed topics recovered</div>
+          <div class="ba-li"><span class="ba-ic">✓</span> Revision cycle maintained</div>
+          <div class="ba-li"><span class="ba-ic">✓</span> Readiness Score climbing</div>
+          <div class="ba-li"><span class="ba-ic">✓</span> Steady, consistent prep</div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head center reveal"><span class="eyebrow"><span class="pp"></span> Pricing</span><h2>Start free. Upgrade when you're ready.</h2></div>
+    <div class="pricing-grid">
+      <div class="price-card reveal" data-d="1">
+        <div class="pc-name">Free</div>
+        <div class="pc-amt">₹0</div>
+        <ul class="pc-feats">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Basic planning</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Daily tasks</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Progress tracking</li>
+        </ul>
+        <a class="pc-cta" href="auth.html">Start Free</a>
+      </div>
+      <div class="price-card reveal" data-d="2">
+        <div class="pc-name">Pro Monthly</div>
+        <div class="pc-amt">₹99<small>/month</small></div>
+        <ul class="pc-feats">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Recovery plans</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Exam Readiness Score</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Revision engine</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Missed-topic auto adjustment</li>
+        </ul>
+        <a class="pc-cta" href="auth.html?plan=monthly">Choose Monthly</a>
+      </div>
+      <div class="price-card reveal" data-d="3">
+        <div class="pc-name">Pro Quarterly</div>
+        <div class="pc-amt">₹249<small>/quarter</small></div>
+        <ul class="pc-feats">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Everything in Pro</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Save vs monthly</li>
+        </ul>
+        <a class="pc-cta" href="auth.html?plan=quarterly">Choose Quarterly</a>
+      </div>
+      <div class="price-card dark reveal" data-d="4">
+        <span class="pc-best">Best value</span>
+        <div class="pc-name">Pro Yearly</div>
+        <div class="pc-amt">₹549<small>/year</small></div>
+        <ul class="pc-feats">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Everything in Pro</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Full year of recovery</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15A24A" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Lowest price per day</li>
+        </ul>
+        <a class="pc-cta" href="auth.html?plan=yearly">Choose Yearly</a>
+      </div>
+    </div>
+    <p class="pricing-note">Pro Yearly works out to <b>less than ₹2 per day.</b></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="section-head center reveal"><span class="eyebrow"><span class="pp"></span> Good questions</span><h2>Everything you'd want to ask.</h2></div>
+    <div class="faq-list">
+      <div class="faq-item reveal"><button class="faq-q"><span class="qn">01</span> What happens the moment I miss a study day?<span class="ic"></span></button><div class="faq-a"><div class="faq-a-inner">Nothing breaks. The missed topics are flagged, and Revision AI generates a recovery plan that slots them into your upcoming free time. You'll open the app to an updated schedule, not a growing list of regrets.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q"><span class="qn">02</span> How does backlog recovery actually work?<span class="ic"></span></button><div class="faq-a"><div class="faq-a-inner">It looks at what you missed, how much time remains before your exam, and which topics matter most. Then it redistributes the pending work across your available days, keeping each day's load realistic instead of dumping everything onto tomorrow.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q"><span class="qn">03</span> How is the Exam Readiness Score calculated?<span class="ic"></span></button><div class="faq-a"><div class="faq-a-inner">It blends four signals: how much syllabus you've covered, how consistently you've revised, how much backlog is cleared, and how many weak topics you've fixed. The result is a single 0–100 number that moves as your real preparation does.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q"><span class="qn">04</span> Does it work for both JEE and NEET?<span class="ic"></span></button><div class="faq-a"><div class="faq-a-inner">Yes. Choose your exam at setup. NEET plans are built around Physics, Chemistry, and Biology; JEE plans map to Physics, Chemistry, and Mathematics with the heavier problem-practice load JEE needs.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q"><span class="qn">05</span> Is it really free to start?<span class="ic"></span></button><div class="faq-a"><div class="faq-a-inner">Yes — you can check your Readiness Score and set up your plan free, with no credit card. Early-access members keep their benefits as we grow.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <div class="final-card reveal">
+      <div class="fb fb1"></div><div class="fb fb2"></div>
+      <h2>One missed day shouldn't cost you a rank.</h2>
+      <p>Start free, check your Readiness Score, and let Revision AI keep your preparation on track — automatically.</p>
+      <div class="hero-cta">
+        <a class="btn btn-cta btn-lg magnetic" href="auth.html">Start free today
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#how" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff"><span class="play"></span> Watch the 30s demo</a>
+      </div>
+      <div class="sub2">
+        <span>✓ No credit card</span><span>✓ Set up in 2 minutes</span><span>✓ Cancel anytime</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><span class="glyph"></span> Revision<span class="ai">AI</span></a>
+    <div class="flinks"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="auth.html">Start free</a></div>
+    <div class="fmeta">© 2026 · Built for JEE &amp; NEET aspirants</div>
+  </div>
+</footer>
+
+<div class="mobile-cta"><a class="btn btn-cta" href="auth.html">Check my Readiness Score — free</a></div>
+
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>16),{passive:true});
+
+const revs=document.querySelectorAll('.reveal');
+if(reduced){revs.forEach(r=>r.classList.add('in'));}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});revs.forEach(r=>io.observe(r));}
+
+function animateCount(el,target,dur,suffix='',deci=0){
+  if(reduced){el.textContent=(deci?(target/Math.pow(10,deci)).toFixed(deci):target)+suffix;return;}
+  const s=performance.now();
+  (function t(now){const p=Math.min((now-s)/dur,1),e=1-Math.pow(1-p,3),v=target*e;
+    el.textContent=(deci?(v/Math.pow(10,deci)).toFixed(deci):Math.round(v))+suffix;
+    if(p<1)requestAnimationFrame(t);})(s);
+}
+/* stats counters */
+(function(){const g=document.querySelector('.stats-grid');if(!g)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+    g.querySelectorAll('[data-count]').forEach(el=>animateCount(el,+el.dataset.count,1600,'',+(el.dataset.deci||0)));io.disconnect();}}),{threshold:.4});io.observe(g);})();
+/* timeline counters */
+(function(){const tl=document.querySelector('.timeline');if(!tl)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tl.querySelectorAll('[data-count]').forEach(el=>animateCount(el,+el.dataset.count,1100,'',0,));[...tl.querySelectorAll('[data-count]')].forEach(el=>{const t=+el.dataset.count;const s=performance.now();(function tk(n){const p=Math.min((n-s)/1100,1);el.textContent='+'+Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tk);})(s);});io.disconnect();}}),{threshold:.4});io.observe(tl);})();
+
+/* pain graph */
+(function(){const svg=document.getElementById('painSvg');if(!svg)return;
+  const line=document.getElementById('painLine'),area=document.getElementById('painArea');
+  const pts=[[0,146],[120,138],[200,114],[300,82],[420,42],[600,6]];
+  const lp='M'+pts.map(p=>p.join(',')).join(' L'),ap=lp+' L600,150 L0,150 Z';
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+    line.setAttribute('d',lp);area.setAttribute('d',ap);const len=line.getTotalLength();
+    line.style.strokeDasharray=len;line.style.strokeDashoffset=reduced?0:len;
+    if(!reduced){line.style.transition='stroke-dashoffset 1.6s cubic-bezier(.22,.7,.25,1)';requestAnimationFrame(()=>line.style.strokeDashoffset=0);area.style.opacity=0;area.style.transition='opacity 1.3s ease .4s';requestAnimationFrame(()=>area.style.opacity=1);}
+    io.disconnect();}}),{threshold:.4});io.observe(svg);})();
+
+/* solution graphs */
+(function(){
+  function curve(id,dotId,pts){const line=document.getElementById(id),dot=document.getElementById(dotId);
+    const lp='M'+pts.map(p=>p.join(',')).join(' L');line.setAttribute('d',lp);const len=line.getTotalLength(),last=pts[pts.length-1];
+    line.style.strokeDasharray=len;line.style.strokeDashoffset=reduced?0:len;
+    if(!reduced){line.style.transition='stroke-dashoffset 1.5s cubic-bezier(.22,.7,.25,1)';requestAnimationFrame(()=>line.style.strokeDashoffset=0);
+      dot.style.opacity=0;dot.setAttribute('cx',0);dot.setAttribute('cy',pts[0][1]);
+      setTimeout(()=>{dot.style.transition='all 1.3s cubic-bezier(.22,.7,.25,1)';dot.style.opacity=1;dot.setAttribute('cx',last[0]);dot.setAttribute('cy',last[1]);},120);
+    }else{dot.setAttribute('cx',last[0]);dot.setAttribute('cy',last[1]);}}
+  const trad=document.querySelector('.panel.trad');if(!trad)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+    curve('tradLine','tradDot',[[0,112],[80,94],[150,68],[230,38],[300,8]]);
+    curve('revLine','revDot',[[0,70],[90,64],[160,68],[240,60],[300,64]]);io.disconnect();}}),{threshold:.3});io.observe(trad);})();
+
+/* gauge */
+(function(){const gauge=document.querySelector('.gauge');if(!gauge)return;
+  const arc=document.getElementById('gaugeArc'),num=document.getElementById('gaugeNum'),C=816.8,target=72;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+    const off=C-(C*target/100);
+    if(reduced){arc.style.strokeDashoffset=off;num.textContent=target;}
+    else{arc.style.transition='stroke-dashoffset 1.8s cubic-bezier(.22,.7,.25,1)';requestAnimationFrame(()=>arc.style.strokeDashoffset=off);animateCount(num,target,1700);}
+    document.querySelectorAll('.factor .fill').forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+'%',reduced?0:250+i*140));
+    io.disconnect();}}),{threshold:.4});io.observe(gauge);})();
+
+/* faq */
+document.querySelectorAll('.faq-item').forEach(item=>{const q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+  q.addEventListener('click',()=>{const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight=null;});
+    if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}});});
+
+/* magnetic */
+if(!reduced && matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.magnetic').forEach(btn=>{
+    btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();btn.style.transform=`translateY(-2px) translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.18}px)`;});
+    btn.addEventListener('mouseleave',()=>btn.style.transform='');});
+}
+
+/* phone recovery loop */
+(function(){
+  const days=[...document.querySelectorAll('#scrDays .day')],banner=document.getElementById('scrBanner'),
+    bIco=document.getElementById('bannerIco'),bTxt=document.getElementById('bannerTxt'),
+    miniRing=document.getElementById('miniRing'),miniScore=document.getElementById('miniScore'),exam=document.getElementById('scrExam');
+  if(!days.length)return;
+  const spinSvg='<svg class="spin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M21 12a9 9 0 1 1-6.2-8.5" stroke-linecap="round"/></svg>';
+  const check='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>';
+  const bang='<span style="font-weight:800;color:#fff;font-size:13px">!</span>';
+  days.forEach(d=>d.querySelector('.d-ico').dataset.l=d.querySelector('.d-ico').textContent);
+  function setBanner(c,i,t){banner.className='scr-banner '+c;bIco.innerHTML=i;bTxt.textContent=t;banner.style.opacity=1;}
+  function setRing(o){miniRing.style.transition='stroke-dashoffset .9s var(--ease)';miniRing.style.strokeDashoffset=o;}
+  function reset(){days.forEach(d=>{d.className='day';const tg=d.querySelector('.tag');tg.className='tag';tg.textContent='';d.querySelector('.d-ico').innerHTML=d.querySelector('.d-ico').dataset.l;});
+    days[3].style.display='none';banner.style.opacity=0;setRing(60);miniScore.innerHTML='64<small> /100</small>';}
+  function run(){
+    if(reduced){days[0].className='day done';days[0].querySelector('.d-ico').innerHTML=check;days[1].className='day done';days[1].querySelector('.d-ico').innerHTML=check;days[2].className='day recovered';days[2].querySelector('.d-ico').innerHTML=check;days[3].style.display='';days[3].className='day recovered';days[3].querySelector('.d-ico').innerHTML=check;setBanner('banner-ok',check,'Backlog recovered — on track');return;}
+    const seq=[
+      [300,()=>{days[0].className='day done';days[0].querySelector('.d-ico').innerHTML=check;}],
+      [700,()=>{days[1].className='day done';days[1].querySelector('.d-ico').innerHTML=check;}],
+      [900,()=>{days[2].className='day missed';days[2].querySelector('.d-ico').innerHTML=bang;}],
+      [500,()=>setBanner('banner-alert',bang,'3 topics missed today')],
+      [1300,()=>setBanner('banner-ai',spinSvg,'Generating recovery plan…')],
+      [1500,()=>{days[3].style.display='';requestAnimationFrame(()=>{days[3].className='day recovered';days[3].querySelector('.d-ico').innerHTML=check;const tg=days[3].querySelector('.tag');tg.textContent='moved →';tg.className='tag moved show';});days[2].className='day done';days[2].querySelector('.d-ico').innerHTML=check;}],
+      [1100,()=>{setBanner('banner-ok',check,'Backlog recovered');setRing(33);miniScore.innerHTML='72<small> /100</small>';}],
+      [2600,()=>reset()]
+    ];
+    let i=0;(function step(){if(i>=seq.length){run();return;}const[d,fn]=seq[i++];setTimeout(()=>{fn();step();},d);})();
+  }
+  reset();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run();io.disconnect();}}),{threshold:.3});io.observe(document.querySelector('.phone'));
+  if(!reduced){let on=true;setInterval(()=>{on=!on;exam.style.opacity=0;setTimeout(()=>{exam.textContent=on?'NEET 2026':'JEE 2026';exam.style.opacity=1;},300);},5200);}
+})();
+
+document.querySelector('.menu-btn').addEventListener('click',()=>document.getElementById('start').scrollIntoView({behavior:'smooth'}));
+</script>
+</body>
+</html>

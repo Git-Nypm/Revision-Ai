@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revision AI — Syllabus</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#4F46E5" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFFFFF; --bg-soft:#F6F7FB; --bg-indigo:#F1F2FE;
+  --ink:#15172B; --ink-2:#33374F; --muted:#5C6178; --faint:#8B90A6;
+  --line:#E8EAF2; --line-2:#DDE0EC;
+  --indigo:#4F46E5; --indigo-deep:#3A32B8; --indigo-soft:#ECEEFF;
+  --orange:#FB6514; --orange-deep:#E2540B; --orange-soft:#FFF0E6;
+  --green:#15A24A; --green-deep:#0E7A36; --green-soft:#E6F7EC;
+  --red:#E5484D; --red-soft:#FDEDED;
+  --amber:#F2A60C; --amber-soft:#FEF3DD;
+  --teal:#0EA5A8; --teal-soft:#E3F6F6;
+  --ease:cubic-bezier(.22,.7,.25,1);
+  --sh-sm:0 1px 2px rgba(21,23,43,.05),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh:0 10px 26px -10px rgba(21,23,43,.13),0 2px 6px -2px rgba(21,23,43,.06);
+  --sh-cta:0 8px 18px -6px rgba(251,101,20,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EEF0F8;color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
+button{font-family:inherit}
+.bg-blob{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.5}
+.bg-blob.b1{width:420px;height:420px;background:rgba(99,91,255,.16);top:-140px;left:-120px}
+.bg-blob.b2{width:380px;height:380px;background:rgba(251,101,20,.10);bottom:-120px;right:-120px}
+
+.frame{position:relative;z-index:1;max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg-soft);
+  box-shadow:0 0 0 1px var(--line),0 30px 70px -30px rgba(21,23,43,.35);overflow-x:hidden;padding-bottom:104px}
+@media (min-width:431px){ body{display:flex;justify-content:center;padding:28px 0} .frame{min-height:860px;border-radius:34px} }
+
+.app-header{padding:18px 20px 14px;background:var(--bg);display:flex;align-items:center;gap:12px}
+.back-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line-2);background:#fff;display:grid;place-items:center;
+  cursor:pointer;color:var(--ink-2);flex:none;box-shadow:var(--sh-sm)}
+.back-btn:hover{border-color:var(--indigo);color:var(--indigo)}
+.app-header .htext{flex:1;min-width:0}
+.app-header .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);display:flex;align-items:center;gap:7px}
+.app-header .eyebrow .pp{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.app-header h1{font-size:20px;margin-top:2px}
+
+.content{padding:14px 16px 0;display:flex;flex-direction:column;gap:14px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh-sm)}
+
+/* overall stat */
+.overall-row{display:flex;align-items:center;gap:16px}
+.ring-box{position:relative;width:84px;height:84px;flex:none}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-box .center{position:absolute;inset:0;display:grid;place-items:center}
+.ring-num{font-family:'Plus Jakarta Sans';font-weight:800;font-size:19px;color:var(--ink)}
+.ring-num small{font-size:10.5px;color:var(--faint);font-weight:600}
+.overall-meta{flex:1}
+.overall-meta .om-title{font-size:14.5px;font-weight:700}
+.overall-meta .om-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+/* subject pills */
+.subject-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.subject-tabs::-webkit-scrollbar{display:none}
+.subj-tab{flex:none;padding:10px 16px;border-radius:100px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;
+  font-size:13px;font-weight:700;color:var(--ink-2);transition:.2s;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.subj-tab .stp{font-family:'JetBrains Mono';font-size:11px;opacity:.7}
+.subj-tab.active{border-color:var(--indigo);background:var(--indigo);color:#fff}
+.subj-tab.active .stp{opacity:.9}
+
+/* search */
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--faint)}
+.search-input{width:100%;border:1.5px solid var(--line-2);border-radius:13px;padding:11px 14px 11px 38px;font-family:'Inter';
+  font-size:14px;color:var(--ink);outline:none;transition:.2s;box-sizing:border-box;background:#fff}
+.search-input:focus{border-color:var(--indigo)}
+
+/* unit accordion */
+.unit-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.unit-head{display:flex;align-items:center;gap:12px;padding:14px 14px;cursor:pointer}
+.unit-meta{flex:1;min-width:0}
+.unit-name{font-size:14px;font-weight:700;color:var(--ink)}
+.unit-prog{font-size:11.5px;color:var(--faint);font-weight:600;margin-top:3px}
+.unit-bar{height:5px;border-radius:4px;background:#E4E7F1;margin-top:7px;overflow:hidden}
+.unit-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--indigo),#7C73FF);transition:width .4s var(--ease)}
+.unit-pct{font-family:'JetBrains Mono';font-size:12px;font-weight:700;color:var(--indigo);flex:none;width:36px;text-align:right}
+.unit-chev{flex:none;color:var(--faint);transition:transform .3s var(--ease)}
+.unit-chev.open{transform:rotate(180deg)}
+.unit-body{max-height:0;overflow:hidden;transition:max-height .35s var(--ease);border-top:1px solid transparent}
+.unit-body.open-border{border-top-color:var(--line)}
+.unit-actions{display:flex;justify-content:flex-end;padding:9px 14px 0}
+.mark-all{font-size:11.5px;font-weight:700;color:var(--indigo);background:var(--indigo-soft);padding:5px 11px;border-radius:8px;border:none;cursor:pointer}
+.topic-list{padding:6px 8px 12px}
+.topic-row{display:flex;align-items:center;gap:11px;padding:9px 8px;border-radius:10px;cursor:pointer;transition:background .2s}
+.topic-row:hover{background:var(--bg-soft)}
+.topic-cb{width:20px;height:20px;border-radius:50%;border:2px solid var(--line-2);background:#fff;flex:none;display:grid;place-items:center;transition:all .25s var(--ease)}
+.topic-row.done .topic-cb{background:var(--green);border-color:var(--green)}
+.topic-cb svg{width:10px;height:10px;opacity:0;transform:scale(.5);transition:all .2s var(--ease)}
+.topic-row.done .topic-cb svg{opacity:1;transform:scale(1)}
+.topic-name{font-size:13px;color:var(--ink-2);line-height:1.4}
+.topic-row.done .topic-name{color:var(--faint);text-decoration:line-through}
+.no-results{text-align:center;color:var(--faint);font-size:13px;font-weight:600;padding:24px}
+
+/* difficulty modal (shared pattern) */
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,12,30,.55);z-index:200;display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease);backdrop-filter:blur(3px)}
+.modal-backdrop.show{opacity:1;pointer-events:auto}
+.modal-card{width:100%;max-width:430px;background:#fff;border-radius:26px 26px 0 0;padding:28px 24px 30px;transform:translateY(100%);
+  transition:transform .4s var(--ease);box-shadow:0 -20px 60px -20px rgba(0,0,0,.3)}
+.modal-backdrop.show .modal-card{transform:translateY(0)}
+@media (min-width:431px){ .modal-backdrop{align-items:center} .modal-card{border-radius:24px;transform:translateY(20px) scale(.97);max-width:380px}
+  .modal-backdrop.show .modal-card{transform:none} }
+.modal-ic{width:52px;height:52px;border-radius:15px;background:var(--indigo-soft);display:grid;place-items:center;margin:0 auto 14px}
+.modal-card h3{font-size:18px;text-align:center}
+.modal-card .m-sub{text-align:center;color:var(--muted);font-size:13px;margin-top:6px}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 4px}
+.diff-card{border:2px solid var(--line);border-radius:16px;padding:20px 12px;text-align:center;cursor:pointer;transition:.2s var(--ease);background:#fff}
+.diff-card:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.diff-card.easy:hover{border-color:var(--green)}
+.diff-card.hard:hover{border-color:var(--orange)}
+.diff-card .dc-emoji{font-size:28px;margin-bottom:6px}
+.diff-card h4{font-size:15px}
+.diff-card .dc-sub{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.modal-cancel{display:block;width:100%;text-align:center;margin-top:16px;font-size:13px;font-weight:700;color:var(--faint);background:none;border:none;cursor:pointer;padding:8px}
+
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center}
+.bn-inner{width:100%;max-width:430px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+  display:flex;padding:9px 6px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px rgba(21,23,43,.25)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border:none;background:none;cursor:pointer;color:var(--faint);
+  position:relative;transition:color .25s;text-decoration:none}
+.nav-btn .nb-ic{width:23px;height:23px;display:grid;place-items:center;transition:transform .25s var(--ease)}
+.nav-btn.active{color:var(--indigo)}
+.nav-btn.active .nb-ic{transform:translateY(-2px)}
+.nav-btn span{font-size:11px;font-weight:700}
+.nav-indicator{position:absolute;top:-9px;left:50%;width:26px;height:3px;border-radius:3px;background:var(--indigo);transform:translateX(-50%) scaleX(0);transition:transform .3s var(--ease)}
+.nav-btn.active .nav-indicator{transform:translateX(-50%) scaleX(1)}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;font-weight:600;
+  padding:11px 18px;border-radius:100px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);opacity:0;transition:.35s var(--ease);z-index:80;white-space:nowrap;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-page="plan">
+<div class="bg-blob b1"></div><div class="bg-blob b2"></div>
+
+<div class="frame">
+  <div class="app-header">
+    <button class="back-btn" onclick="window.location.href='plan.html'" aria-label="Back to Plan">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    </button>
+    <div class="htext">
+      <span class="eyebrow"><span class="pp"></span> Syllabus</span>
+      <h1 id="examTitle">Your full syllabus</h1>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- OVERALL -->
+    <div class="card reveal overall-row">
+      <div class="ring-box">
+        <svg width="84" height="84" viewBox="0 0 84 84">
+          <circle cx="42" cy="42" r="36" fill="none" stroke="#E4E7F1" stroke-width="9"/>
+          <defs><linearGradient id="gradOverall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#15A24A"/></linearGradient></defs>
+          <circle id="overallArc" cx="42" cy="42" r="36" fill="none" stroke="url(#gradOverall)" stroke-width="9" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226"/>
+        </svg>
+        <div class="center"><div class="ring-num"><span id="overallPct">0</span><small>%</small></div></div>
+      </div>
+      <div class="overall-meta">
+        <div class="om-title">Overall coverage</div>
+        <div class="om-sub" id="overallSub">0 of 0 subtopics covered</div>
+      </div>
+    </div>
+
+    <!-- SUBJECT TABS -->
+    <div class="subject-tabs reveal" data-d="1" id="subjectTabs"></div>
+
+    <!-- SEARCH -->
+    <div class="search-wrap reveal" data-d="1">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search this subject's topics…" />
+    </div>
+
+    <!-- UNITS -->
+    <div id="unitsWrap" style="display:flex;flex-direction:column;gap:12px"></div>
+
+  </div>
+</div>
+
+<!-- DIFFICULTY MODAL -->
+<div class="modal-backdrop" id="difficultyModal">
+  <div class="modal-card">
+    <div class="modal-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.1"><path d="M12 2a4 4 0 0 1 4 4c1.5.5 2 2 2 3a3 3 0 0 1 0 6c0 1.5-1 3-3 3a3 3 0 0 1-6 0c-2 0-3-1.5-3-3a3 3 0 0 1 0-6c0-1 .5-2.5 2-3a4 4 0 0 1 4-4Z"/></svg></div>
+    <h3 id="diffModalTitle">How did that topic go?</h3>
+    <p class="m-sub">This decides how often we bring it back — you'll never need to manage it yourself.</p>
+    <div class="diff-grid">
+      <div class="diff-card easy" data-diff="easy">
+        <div class="dc-emoji">🙂</div><h4>Easy</h4><div class="dc-sub">I understood this well</div>
+      </div>
+      <div class="diff-card hard" data-diff="hard">
+        <div class="dc-emoji">💪</div><h4>Hard</h4><div class="dc-sub">I'll need more practice</div>
+      </div>
+    </div>
+    <button class="modal-cancel" id="cancelDifficulty">Cancel</button>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <div class="bn-inner">
+    <a class="nav-btn" data-nav="dashboard" href="dashboard.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
+      <span>Dashboard</span></a>
+    <a class="nav-btn" data-nav="plan" href="plan.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <span>Plan</span></a>
+    <a class="nav-btn" data-nav="revision" href="revision.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.5 15"/></svg></span>
+      <span>Revision</span></a>
+    <a class="nav-btn" data-nav="profile" href="profile.html"><span class="nav-indicator"></span>
+      <span class="nb-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>
+      <span>Profile</span></a>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="profile-store.js"></script>
+<script src="progress-sync.js"></script>
+<script src="engine.js"></script>
+<script src="syllabus.js"></script>
+<script>
+if(window.PROFILE) PROFILE.requireAuth();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EXAM = PROFILE.get().exam === 'JEE' ? 'JEE' : 'NEET';
+
+document.querySelectorAll('.nav-btn').forEach(function(btn){
+  if(btn.dataset.nav === document.body.dataset.page) btn.classList.add('active');
+});
+const revs=[...document.querySelectorAll('.reveal')];
+revs.forEach(function(r,i){ if(reduced){ r.classList.add('in'); } else { setTimeout(function(){r.classList.add('in');}, 80+i*90); } });
+
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');}, 2200);
+}
+function escapeHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+document.getElementById('examTitle').textContent = EXAM+' syllabus';
+
+/* ---------- state ---------- */
+const subjects = SYLLABUS.getSubjects(EXAM);
+let activeSubject = subjects[0].name;
+let openUnits = {}; // unitName -> bool (expanded)
+let searchTerm = '';
+
+/* ---------- overall ring ---------- */
+function animateCount(el,target,dur){
+  dur = dur||1000;
+  if(reduced){ el.textContent=target; return; }
+  const s=performance.now();
+  (function t(now){ const p=Math.min((now-s)/dur,1), e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(target*e); if(p<1) requestAnimationFrame(t); })(s);
+}
+function renderOverall(){
+  const stats = SYLLABUS.getOverallStats(EXAM);
+  const C = 2*Math.PI*36;
+  const off = C - (C*stats.pct/100);
+  const arc = document.getElementById('overallArc');
+  arc.style.strokeDasharray = C;
+  arc.style.transition = reduced ? 'none' : 'stroke-dashoffset 1s cubic-bezier(.22,.7,.25,1)';
+  requestAnimationFrame(function(){ arc.style.strokeDashoffset = off; });
+  animateCount(document.getElementById('overallPct'), stats.pct);
+  document.getElementById('overallSub').textContent = stats.done+' of '+stats.total+' subtopics covered';
+}
+
+/* ---------- subject tabs ---------- */
+function renderSubjectTabs(){
+  const wrap = document.getElementById('subjectTabs');
+  wrap.innerHTML = subjects.map(function(s){
+    const stats = SYLLABUS.getSubjectStats(EXAM, s.name);
+    return '<div class="subj-tab'+(s.name===activeSubject?' active':'')+'" data-subj="'+s.name+'">'+s.name+
+      ' <span class="stp">'+stats.pct+'%</span></div>';
+  }).join('');
+  wrap.querySelectorAll('.subj-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      activeSubject = tab.dataset.subj;
+      openUnits = {};
+      searchTerm = '';
+      document.getElementById('searchInput').value = '';
+      renderSubjectTabs();
+      renderUnits();
+    });
+  });
+}
+
+/* ---------- units + topics ---------- */
+function renderUnits(){
+  const subj = SYLLABUS.getSubject(EXAM, activeSubject);
+  const wrap = document.getElementById('unitsWrap');
+  const term = searchTerm.trim().toLowerCase();
+
+  let units = subj.units;
+  if(term){
+    units = units.map(function(u){
+      const matches = u.topics.filter(function(t){ return t.name.toLowerCase().indexOf(term) !== -1; });
+      return { name:u.name, topics:matches };
+    }).filter(function(u){ return u.topics.length; });
+  }
+
+  if(!units.length){
+    wrap.innerHTML = '<div class="card no-results">No topics match "'+escapeHtml(searchTerm)+'"</div>';
+    return;
+  }
+
+  wrap.innerHTML = units.map(function(u, idx){
+    const stats = term
+      ? { done: u.topics.filter(function(t){return SYLLABUS.isDone(EXAM,t.id);}).length, total: u.topics.length, pct: 0 }
+      : SYLLABUS.getUnitStats(EXAM, activeSubject, u.name);
+    stats.pct = stats.total ? Math.round(stats.done/stats.total*100) : 0;
+    const isOpen = !!openUnits[u.name] || !!term;
+    return (
+      '<div class="unit-card" data-unit="'+u.name.replace(/"/g,'&quot;')+'">'+
+        '<div class="unit-head">'+
+          '<div class="unit-meta"><div class="unit-name">'+u.name+'</div>'+
+            '<div class="unit-prog">'+stats.done+' / '+stats.total+' covered</div>'+
+            '<div class="unit-bar"><i style="width:'+stats.pct+'%"></i></div></div>'+
+          '<div class="unit-pct">'+stats.pct+'%</div>'+
+          '<div class="unit-chev'+(isOpen?' open':'')+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></div>'+
+        '</div>'+
+        '<div class="unit-body'+(isOpen?' open-border':'')+'" style="max-height:'+(isOpen ? 9999 : 0)+'px">'+
+          '<div class="unit-actions"><button class="mark-all" data-unit-action="'+u.name.replace(/"/g,'&quot;')+'">'+
+            (stats.done===stats.total ? 'Unmark all' : 'Mark all done')+'</button></div>'+
+          '<div class="topic-list">'+
+            u.topics.map(function(t){
+              const done = SYLLABUS.isDone(EXAM, t.id);
+              return '<div class="topic-row'+(done?' done':'')+'" data-tid="'+t.id+'" data-tname="'+t.name.replace(/"/g,'&quot;')+'">'+
+                '<div class="topic-cb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6"><polyline points="20 6 9 17 4 12"/></svg></div>'+
+                '<div class="topic-name">'+t.name+'</div></div>';
+            }).join('')+
+          '</div>'+
+        '</div>'+
+      '</div>'
+    );
+  }).join('');
+
+  /* bind unit header (expand/collapse) */
+  wrap.querySelectorAll('.unit-head').forEach(function(head){
+    head.addEventListener('click', function(){
+      const card = head.closest('.unit-card');
+      const name = card.dataset.unit;
+      openUnits[name] = !openUnits[name];
+      renderUnits();
+    });
+  });
+  /* bind mark-all */
+  wrap.querySelectorAll('.mark-all').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      const unitName = btn.dataset.unitAction;
+      const stats = SYLLABUS.getUnitStats(EXAM, activeSubject, unitName);
+      const allDone = stats.done === stats.total;
+      if(allDone){
+        var subjU = SYLLABUS.getSubject(EXAM, activeSubject);
+        var unitU = subjU ? subjU.units.filter(function(u){return u.name===unitName;})[0] : null;
+        if(unitU && window.SRE){ unitU.topics.forEach(function(t){ SRE.removeTopic('syl-'+t.id); }); }
+        SYLLABUS.setUnitDone(EXAM, activeSubject, unitName, false);
+        renderAfterChange();
+      } else {
+        openDifficultyModal(function(difficulty){
+          const subj2 = SYLLABUS.getSubject(EXAM, activeSubject);
+          const unit2 = subj2.units.filter(function(u){return u.name===unitName;})[0];
+          unit2.topics.forEach(function(t){
+            if(!SYLLABUS.isDone(EXAM, t.id)){
+              SYLLABUS.setDone(EXAM, t.id, true);
+              SRE.markTopicCompleted({ id:'syl-'+t.id, name:t.name, subject:activeSubject, difficulty:difficulty });
+            }
+          });
+          showToast('Whole chapter marked covered — revisions scheduled automatically');
+          renderAfterChange();
+        });
+      }
+    });
+  });
+  /* bind topic rows */
+  wrap.querySelectorAll('.topic-row').forEach(function(row){
+    row.addEventListener('click', function(){
+      const id = row.dataset.tid, name = row.dataset.tname;
+      const wasDone = SYLLABUS.isDone(EXAM, id);
+      if(wasDone){
+        SYLLABUS.setDone(EXAM, id, false);
+        if(window.SRE) SRE.removeTopic('syl-'+id);
+        renderAfterChange();
+      } else {
+        openDifficultyModal(function(difficulty){
+          SYLLABUS.setDone(EXAM, id, true);
+          SRE.markTopicCompleted({ id:'syl-'+id, name:name, subject:activeSubject, difficulty:difficulty });
+          showToast('Marked covered — revisions scheduled automatically');
+          renderAfterChange();
+        });
+      }
+    });
+  });
+}
+
+function renderAfterChange(){
+  renderOverall();
+  renderSubjectTabs();
+  renderUnits();
+}
+
+document.getElementById('searchInput').addEventListener('input', function(e){
+  searchTerm = e.target.value;
+  renderUnits();
+});
+
+/* ---------- difficulty modal ---------- */
+const difficultyModal = document.getElementById('difficultyModal');
+let difficultyCallback = null;
+function openDifficultyModal(onPick){
+  difficultyCallback = onPick;
+  difficultyModal.classList.add('show');
+}
+function closeDifficultyModal(){ difficultyModal.classList.remove('show'); difficultyCallback = null; }
+document.querySelectorAll('#difficultyModal .diff-card').forEach(function(card){
+  card.addEventListener('click', function(){
+    const cb = difficultyCallback;
+    closeDifficultyModal();
+    if(cb) cb(card.dataset.diff);
+  });
+});
+document.getElementById('cancelDifficulty').addEventListener('click', closeDifficultyModal);
+difficultyModal.addEventListener('click', function(e){ if(e.target===difficultyModal) closeDifficultyModal(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeDifficultyModal(); });
+
+/* ---------- init ---------- */
+renderOverall();
+renderSubjectTabs();
+renderUnits();
+</script>
+</body>
+</html>
